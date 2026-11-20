@@ -83,7 +83,7 @@
                                                     CornerRadius="4"
                                                     Padding="5,1"
                                                     Margin="0,1,4,1">
-                                                <TextBlock Text="{Binding StringFormat=#{0}}"
+                                                <TextBlock Text="{Binding}"
                                                            Foreground="{DynamicResource TagFgBrush}"
                                                            FontSize="10.5" />
                                             </Border>
@@ -439,31 +439,6 @@
                                 FontWeight="SemiBold"
                                 Margin="0,0,8,0" />
 
-                        <!-- Opacity Slider -->
-                        <StackPanel Orientation="Horizontal"
-                                    VerticalAlignment="Center"
-                                    Margin="0,0,8,0"
-                                    ToolTip="{DynamicResource Str_Opacity}">
-                            <TextBlock Text="{DynamicResource Str_Opacity}"
-                                       FontSize="11"
-                                       Foreground="{DynamicResource TextMutedBrush}"
-                                       VerticalAlignment="Center"
-                                       Margin="0,0,5,0" />
-                            <Slider Width="64"
-                                    Minimum="0.4"
-                                    Maximum="1.0"
-                                    SmallChange="0.05"
-                                    LargeChange="0.1"
-                                    Value="{Binding WindowOpacity, Mode=TwoWay}"
-                                    Style="{StaticResource CompactSliderStyle}" />
-                            <TextBlock Text="{Binding WindowOpacity, Converter={StaticResource OpacityToPercent}}"
-                                       FontSize="11"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       Width="32"
-                                       TextAlignment="Right"
-                                       VerticalAlignment="Center" />
-                        </StackPanel>
-
                         <!-- Always On Top Toggle -->
                         <ToggleButton IsChecked="{Binding IsAlwaysOnTop, Mode=TwoWay}"
                                       Style="{StaticResource PillToggleButtonStyle}"
@@ -542,13 +517,6 @@
                                 Orientation="Horizontal"
                                 VerticalAlignment="Center"
                                 WindowChrome.IsHitTestVisibleInChrome="True">
-                        <Slider Width="46"
-                                Minimum="0.4"
-                                Maximum="1.0"
-                                Value="{Binding WindowOpacity, Mode=TwoWay}"
-                                Style="{StaticResource CompactSliderStyle}"
-                                ToolTip="{DynamicResource Str_Opacity}"
-                                Margin="4,0,4,0" />
                         <ToggleButton IsChecked="{Binding IsAlwaysOnTop, Mode=TwoWay}"
                                       Style="{StaticResource PillToggleButtonStyle}"
                                       ToolTip="{DynamicResource Str_PinTopTooltip}"

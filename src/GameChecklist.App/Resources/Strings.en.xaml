@@ -6,7 +6,7 @@
     <sys:String x:Key="Str_AddGame">+ Game</sys:String>
     <sys:String x:Key="Str_AddCategory">+ Group</sys:String>
     <sys:String x:Key="Str_BulkPaste">Bulk Paste</sys:String>
-    <sys:String x:Key="Str_QuickAddPlaceholder">Quick add goal + Enter (e.g. Golden Seed [0/5] #missable | in Limgrave)</sys:String>
+    <sys:String x:Key="Str_QuickAddPlaceholder">Quick add goal + Enter (e.g. Golden Seed [0/5] [missable] | in Limgrave)</sys:String>
     <sys:String x:Key="Str_MiniQuickAddPlaceholder">Quick add goal + Enter...</sys:String>
     <sys:String x:Key="Str_SearchPlaceholder">Search goals, notes, tags... (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_HideCompleted">Hide done</sys:String>
@@ -18,7 +18,6 @@
     <sys:String x:Key="Str_MiniModeTooltip">Switch to compact Mini Mode (Ctrl+Shift+M)</sys:String>
     <sys:String x:Key="Str_FullMode">Expand</sys:String>
     <sys:String x:Key="Str_FullModeTooltip">Return to Full Mode (Ctrl+Shift+M)</sys:String>
-    <sys:String x:Key="Str_Opacity">Opacity</sys:String>
     <sys:String x:Key="Str_ThemeToggleTooltip">Toggle Dark / Light theme</sys:String>
     <sys:String x:Key="Str_ThemeDarkLabel">Dark</sys:String>
     <sys:String x:Key="Str_ThemeLightLabel">Light</sys:String>
@@ -71,11 +70,10 @@
     <sys:String x:Key="Str_ConfirmDeleteItemFmt">Are you sure you want to delete "{0}"?</sys:String>
 
     <sys:String x:Key="Str_BulkTitle">Bulk Paste Checklist</sys:String>
-    <sys:String x:Key="Str_BulkHint">Supports Markdown (# Group, - [ ], - [x]), indented sub-tasks, counters [0/10], #missable, #tag, notes after |, and https://... links.</sys:String>
-    <sys:String x:Key="Str_BulkExample">Example:&#x0a;## Limgrave&#x0a;- [ ] Golden Seed [0/5] #upgrade | Below glowing saplings&#x0a;- [ ] Blaidd Questline #missable&#x0a;  - [x] Talk to Kalé&#x0a;  - [ ] Finger Snap at Mistwood Ruins</sys:String>
-    <sys:String x:Key="Str_BulkModeAuto">Auto-create groups from headings (# / ##) when present</sys:String>
-    <sys:String x:Key="Str_BulkModeCurrentFmt">Add all into current group: {0}</sys:String>
-    <sys:String x:Key="Str_BulkPreviewFmt">Will add: {0} groups • {1} goals • {2} sub-tasks</sys:String>
+    <sys:String x:Key="Str_BulkHint">Supports multi-line lists (- [ ], - [x], numbered), indented sub-tasks, counters [0/10], [missable], notes after |, and https://... links.</sys:String>
+    <sys:String x:Key="Str_BulkExample">Example:&#x0a;- [ ] Golden Seed [0/5] | Below glowing saplings&#x0a;- [ ] Blaidd Questline [missable]&#x0a;  - [x] Talk to Kalé&#x0a;  - [ ] Finger Snap at Mistwood Ruins</sys:String>
+    <sys:String x:Key="Str_BulkModeCurrentFmt">Adding into current group: {0}</sys:String>
+    <sys:String x:Key="Str_BulkPreviewFmt">Will add: {0} goals • {1} sub-tasks</sys:String>
     <sys:String x:Key="Str_BulkPreviewEmpty">Paste a checklist into the box above.</sys:String>
     <sys:String x:Key="Str_BulkImportButton">Add to Checklist</sys:String>
 

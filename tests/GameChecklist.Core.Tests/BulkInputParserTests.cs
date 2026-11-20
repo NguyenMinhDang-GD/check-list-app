@@ -5,52 +5,48 @@ namespace GameChecklist.Core.Tests;
 public sealed class BulkInputParserTests
 {
     [Fact]
-    public void ParseBulk_ParsesHeadingsItemsCountersTagsMissableNotesAndSubTasks()
+    public void ParseBulk_ParsesItemsCountersMissableBracketsNotesLinksAndSubTasks()
     {
         const string input = """
-            ## Limgrave
             ---
-            - [ ] Thu thập Golden Seed [2/5] #upgrade #limgrave | Dưới gốc cây vàng nhỏ
+            - [ ] Thu thập Golden Seed [2/5] | Dưới gốc cây vàng nhỏ
             - [x] [Hạ Margit](https://eldenring.wiki.fextralife.com/Margit) (1/1)
-            - [ ] Chuỗi nhiệm vụ Blaidd #missable #quest
+            - [ ] Chuỗi nhiệm vụ Blaidd [missable]
               - [x] Nói chuyện với Kalé
             	- [ ] Búng tay ở Mistwood Ruins
-
-            ### Weeping Peninsula
             1. Castle Morne Boss https://eldenring.wiki.fextralife.com/Leonine
-            * Irina Letter [dễ bỏ lỡ] #sưu-tầm
+            * Irina Letter [dễ bỏ lỡ]
             """;
 
         var result = BulkInputParser.ParseBulk(input);
 
-        Assert.True(result.HasExplicitHeaders);
-        Assert.Equal(2, result.CategoryCount);
+        Assert.False(result.HasExplicitHeaders);
+        Assert.Equal(1, result.CategoryCount);
         Assert.Equal(5, result.ItemCount);
         Assert.Equal(2, result.SubTaskCount);
 
-        var limgrave = result.Groups[0];
-        Assert.Equal("Limgrave", limgrave.CategoryName);
-        Assert.Equal(3, limgrave.Items.Count);
+        var items = result.Groups[0].Items;
+        Assert.Null(result.Groups[0].CategoryName);
+        Assert.Equal(5, items.Count);
 
-        var seed = limgrave.Items[0];
+        var seed = items[0];
         Assert.Equal("Thu thập Golden Seed", seed.Title);
         Assert.False(seed.IsCompleted);
         Assert.Equal(2, seed.CurrentCount);
         Assert.Equal(5, seed.TargetCount);
         Assert.Equal("Dưới gốc cây vàng nhỏ", seed.Note);
-        Assert.Equal(["upgrade", "limgrave"], seed.Tags);
+        Assert.Empty(seed.Tags);
 
-        var margit = limgrave.Items[1];
+        var margit = items[1];
         Assert.Equal("Hạ Margit", margit.Title);
         Assert.True(margit.IsCompleted);
         Assert.Equal(1, margit.CurrentCount);
         Assert.Equal(1, margit.TargetCount);
         Assert.Equal("https://eldenring.wiki.fextralife.com/Margit", margit.WikiUrl);
 
-        var blaidd = limgrave.Items[2];
+        var blaidd = items[2];
         Assert.Equal("Chuỗi nhiệm vụ Blaidd", blaidd.Title);
         Assert.True(blaidd.IsMissable);
-        Assert.Equal(["quest"], blaidd.Tags);
         Assert.False(blaidd.IsCompleted);
         Assert.Equal(2, blaidd.SubTasks.Count);
         Assert.True(blaidd.SubTasks[0].IsCompleted);
@@ -58,17 +54,35 @@ public sealed class BulkInputParserTests
         Assert.False(blaidd.SubTasks[1].IsCompleted);
         Assert.Equal("Búng tay ở Mistwood Ruins", blaidd.SubTasks[1].Title);
 
-        var weeping = result.Groups[1];
-        Assert.Equal("Weeping Peninsula", weeping.CategoryName);
-        Assert.Equal("Castle Morne Boss", weeping.Items[0].Title);
-        Assert.Equal("https://eldenring.wiki.fextralife.com/Leonine", weeping.Items[0].WikiUrl);
-        Assert.Equal("Irina Letter", weeping.Items[1].Title);
-        Assert.True(weeping.Items[1].IsMissable);
-        Assert.Equal(["sưu-tầm"], weeping.Items[1].Tags);
+        Assert.Equal("Castle Morne Boss", items[3].Title);
+        Assert.Equal("https://eldenring.wiki.fextralife.com/Leonine", items[3].WikiUrl);
+        Assert.Equal("Irina Letter", items[4].Title);
+        Assert.True(items[4].IsMissable);
     }
 
     [Fact]
-    public void ParseBulk_WithoutHeaders_ProducesSingleGroupWithNullCategoryName()
+    public void ParseBulk_PreservesLiteralHashAndDoesNotCreateCategoriesOrHashtags()
+    {
+        const string input = """
+            ## Not a category
+            - [ ] Quest #1 #missable #boss
+            """;
+
+        var result = BulkInputParser.ParseBulk(input);
+
+        Assert.False(result.HasExplicitHeaders);
+        Assert.Single(result.Groups);
+        Assert.Null(result.Groups[0].CategoryName);
+        Assert.Equal(2, result.ItemCount);
+
+        Assert.Equal("## Not a category", result.Groups[0].Items[0].Title);
+        Assert.Equal("Quest #1 #missable #boss", result.Groups[0].Items[1].Title);
+        Assert.False(result.Groups[0].Items[1].IsMissable);
+        Assert.Empty(result.Groups[0].Items[1].Tags);
+    }
+
+    [Fact]
+    public void ParseBulk_ProducesSingleGroupWithTargetOnlyCounter()
     {
         const string input = """
             Plain line one

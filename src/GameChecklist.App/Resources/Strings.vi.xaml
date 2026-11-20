@@ -6,7 +6,7 @@
     <sys:String x:Key="Str_AddGame">+ Game</sys:String>
     <sys:String x:Key="Str_AddCategory">+ Nhóm</sys:String>
     <sys:String x:Key="Str_BulkPaste">Dán hàng loạt</sys:String>
-    <sys:String x:Key="Str_QuickAddPlaceholder">Thêm nhanh mục tiêu + Enter (vd: Golden Seed [0/5] #missable | ở Limgrave)</sys:String>
+    <sys:String x:Key="Str_QuickAddPlaceholder">Thêm nhanh mục tiêu + Enter (vd: Golden Seed [0/5] [missable] | ở Limgrave)</sys:String>
     <sys:String x:Key="Str_MiniQuickAddPlaceholder">Thêm nhanh mục tiêu + Enter...</sys:String>
     <sys:String x:Key="Str_SearchPlaceholder">Tìm kiếm mục tiêu, ghi chú, tag... (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_HideCompleted">Ẩn đã xong</sys:String>
@@ -18,7 +18,6 @@
     <sys:String x:Key="Str_MiniModeTooltip">Chuyển sang Chế độ Mini gọn nhẹ (Ctrl+Shift+M)</sys:String>
     <sys:String x:Key="Str_FullMode">Mở rộng</sys:String>
     <sys:String x:Key="Str_FullModeTooltip">Quay lại giao diện đầy đủ (Ctrl+Shift+M)</sys:String>
-    <sys:String x:Key="Str_Opacity">Độ mờ</sys:String>
     <sys:String x:Key="Str_ThemeToggleTooltip">Đổi giao diện Sáng / Tối</sys:String>
     <sys:String x:Key="Str_ThemeDarkLabel">Tối</sys:String>
     <sys:String x:Key="Str_ThemeLightLabel">Sáng</sys:String>
@@ -71,11 +70,10 @@
     <sys:String x:Key="Str_ConfirmDeleteItemFmt">Bạn có chắc muốn xóa mục "{0}"?</sys:String>
 
     <sys:String x:Key="Str_BulkTitle">Dán checklist hàng loạt</sys:String>
-    <sys:String x:Key="Str_BulkHint">Hỗ trợ Markdown (# Nhóm, - [ ], - [x]), dòng thụt lề làm mục con, bộ đếm [0/10], #missable, #tag, ghi chú sau dấu | và link https://...</sys:String>
-    <sys:String x:Key="Str_BulkExample">Ví dụ:&#x0a;## Limgrave&#x0a;- [ ] Golden Seed [0/5] #upgrade | Dưới gốc cây vàng nhỏ&#x0a;- [ ] Chuỗi Quest Blaidd #missable&#x0a;  - [x] Nói chuyện với Kalé&#x0a;  - [ ] Búng tay tại Mistwood Ruins</sys:String>
-    <sys:String x:Key="Str_BulkModeAuto">Tự tạo nhóm mới từ dòng tiêu đề (# / ##) nếu có</sys:String>
-    <sys:String x:Key="Str_BulkModeCurrentFmt">Thêm tất cả vào nhóm hiện tại: {0}</sys:String>
-    <sys:String x:Key="Str_BulkPreviewFmt">Sẽ thêm: {0} nhóm • {1} mục tiêu • {2} bước con</sys:String>
+    <sys:String x:Key="Str_BulkHint">Hỗ trợ danh sách nhiều dòng (- [ ], - [x], đánh số), dòng thụt lề làm bước con, bộ đếm [0/10], [missable], ghi chú sau dấu | và link https://...</sys:String>
+    <sys:String x:Key="Str_BulkExample">Ví dụ:&#x0a;- [ ] Golden Seed [0/5] | Dưới gốc cây vàng nhỏ&#x0a;- [ ] Chuỗi Quest Blaidd [missable]&#x0a;  - [x] Nói chuyện với Kalé&#x0a;  - [ ] Búng tay tại Mistwood Ruins</sys:String>
+    <sys:String x:Key="Str_BulkModeCurrentFmt">Sẽ thêm vào nhóm hiện tại: {0}</sys:String>
+    <sys:String x:Key="Str_BulkPreviewFmt">Sẽ thêm: {0} mục tiêu • {1} bước con</sys:String>
     <sys:String x:Key="Str_BulkPreviewEmpty">Hãy dán danh sách mục tiêu vào ô bên trên.</sys:String>
     <sys:String x:Key="Str_BulkImportButton">Thêm vào checklist</sys:String>
 

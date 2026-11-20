@@ -16,7 +16,6 @@
             <conv:IntGreaterThanZeroToVisibilityConverter x:Key="IntPosToVis" />
             <conv:StringNotEmptyToVisibilityConverter x:Key="StringNotEmptyToVis" />
             <conv:BoolToTextDecorationsConverter x:Key="BoolToStrike" />
-            <conv:OpacityToPercentTextConverter x:Key="OpacityToPercent" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

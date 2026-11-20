@@ -14,9 +14,9 @@
   - **Nhãn `Dễ bỏ lỡ / Missable`**, tags tùy ý, ghi chú chi tiết và **Link Wiki** (`http://` / `https://`).
 - **Nhập nhanh hàng loạt**:
   - Ô thêm nhanh 1 dòng (`Enter` để tạo ngay).
-  - Hộp thoại **Dán hàng loạt** hỗ trợ Markdown từ wiki (`## Nhóm`, `- [ ]`, `- [x]`, thụt lề làm mục con, `[0/10]`, `#missable`, `#tag`, `| ghi chú`, `[Tên](https://...)`).
+  - Hộp thoại **Dán hàng loạt** hỗ trợ dán danh sách nhiều dòng (`- [ ]`, `- [x]`, đánh số), dòng thụt lề làm mục con, bộ đếm `[0/10]`, `[missable]` / `[dễ bỏ lỡ]`, `| ghi chú` và `[Tên](https://...)`.
 - **Tối ưu khi đang chơi game**:
-  - **Ghim nổi (`Always-on-Top`, `Ctrl+Shift+T`)** & **Chế độ Mini (`Ctrl+Shift+M`)** kèm thanh chỉnh **Độ mờ (`40%–100%`)**.
+  - **Ghim nổi (`Always-on-Top`, `Ctrl+Shift+T`)** & **Chế độ Mini (`Ctrl+Shift+M`)**.
   - Không can thiệp vào tiến trình game (**0% tụt FPS**, an toàn anti-cheat).
   - Lưu riêng vị trí và kích thước cho cả Chế độ Đầy đủ và Chế độ Mini.
 - **Song ngữ & Giao diện tùy chọn**:
@@ -29,13 +29,12 @@
 
 ## Cú pháp nhập nhanh & dán hàng loạt
 
-```markdown
-## Limgrave
-- [ ] Golden Seed [0/5] #upgrade | Tìm dưới các gốc cây vàng nhỏ
-- [ ] Chuỗi Quest Blaidd #missable #quest https://eldenring.wiki.fextralife.com/Blaidd
+```text
+- [ ] Golden Seed [0/5] | Tìm dưới các gốc cây vàng nhỏ
+- [ ] Chuỗi Quest Blaidd [missable] https://eldenring.wiki.fextralife.com/Blaidd
   - [x] Nhận cử chỉ Finger Snap từ Kalé
   - [ ] Búng tay tại Mistwood Ruins
-- [x] [Margit, the Fell Omen](https://eldenring.wiki.fextralife.com/Margit,+the+Fell+Omen) #boss
+- [x] [Margit, the Fell Omen](https://eldenring.wiki.fextralife.com/Margit,+the+Fell+Omen)
 ```
 
 ### Phím tắt

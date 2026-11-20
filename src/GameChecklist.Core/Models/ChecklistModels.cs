@@ -68,7 +68,6 @@ public sealed class AppSettings
     public string Theme { get; set; } = "dark";
     public bool IsAlwaysOnTop { get; set; }
     public bool IsMiniMode { get; set; }
-    public double Opacity { get; set; } = 1.0;
 
     public double? NormalLeft { get; set; }
     public double? NormalTop { get; set; }

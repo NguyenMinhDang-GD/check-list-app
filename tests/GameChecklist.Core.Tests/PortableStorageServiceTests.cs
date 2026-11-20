@@ -98,7 +98,7 @@ public sealed class PortableStorageServiceTests : IDisposable
     }
 
     [Fact]
-    public void SaveAndLoadSettings_PersistsThemeLanguageOpacityAndBounds()
+    public void SaveAndLoadSettings_PersistsThemeLanguageModeAndBounds()
     {
         var storage = new PortableStorageService(_tempRoot);
 
@@ -108,7 +108,6 @@ public sealed class PortableStorageServiceTests : IDisposable
             Theme = "light",
             IsAlwaysOnTop = true,
             IsMiniMode = true,
-            Opacity = 0.65,
             MiniLeft = 100,
             MiniTop = 120,
             MiniWidth = 360,
@@ -123,7 +122,6 @@ public sealed class PortableStorageServiceTests : IDisposable
         Assert.Equal("light", loaded.Data.Theme);
         Assert.True(loaded.Data.IsAlwaysOnTop);
         Assert.True(loaded.Data.IsMiniMode);
-        Assert.Equal(0.65, loaded.Data.Opacity, 3);
         Assert.Equal(360, loaded.Data.MiniWidth);
     }
 }

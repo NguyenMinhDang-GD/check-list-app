@@ -316,22 +316,6 @@ public sealed class MainViewModel : ObservableObject
         }
     }
 
-    public double WindowOpacity
-    {
-        get => _settings.Opacity;
-        set
-        {
-            var clamped = Math.Clamp(value, 0.4, 1.0);
-            if (Math.Abs(_settings.Opacity - clamped) < 0.005)
-            {
-                return;
-            }
-            _settings.Opacity = clamped;
-            OnPropertyChanged();
-            MarkSettingsDirty();
-        }
-    }
-
     public bool IsLightTheme => _appearance.CurrentTheme == "light";
 
     public string ThemeToggleText => IsLightTheme
@@ -701,59 +685,20 @@ public sealed class MainViewModel : ObservableObject
         }
 
         var result = submission.ParseResult;
-        CategoryViewModel? lastTouchedCategory = SelectedCategory;
+        var destination = SelectedCategory
+            ?? SelectedGame.Categories.FirstOrDefault()
+            ?? SelectedGame.AddCategory(_appearance.GetString("Str_DefaultCategoryName", "General"));
 
-        if (submission.AutoCreateCategories && result.HasExplicitHeaders)
+        foreach (var group in result.Groups)
         {
-            foreach (var group in result.Groups)
+            foreach (var itemModel in group.Items)
             {
-                if (group.Items.Count == 0)
-                {
-                    continue;
-                }
-
-                CategoryViewModel destination;
-                if (!string.IsNullOrWhiteSpace(group.CategoryName))
-                {
-                    destination = SelectedGame.Categories.FirstOrDefault(c =>
-                        c.Name.Equals(group.CategoryName, StringComparison.OrdinalIgnoreCase))
-                        ?? SelectedGame.AddCategory(group.CategoryName);
-                }
-                else
-                {
-                    destination = SelectedCategory
-                        ?? SelectedGame.Categories.FirstOrDefault()
-                        ?? SelectedGame.AddCategory(_appearance.GetString("Str_DefaultCategoryName", "General"));
-                }
-
-                foreach (var itemModel in group.Items)
-                {
-                    destination.AddItem(itemModel);
-                }
-                lastTouchedCategory = destination;
+                destination.AddItem(itemModel);
             }
         }
-        else
-        {
-            var destination = SelectedCategory
-                ?? SelectedGame.Categories.FirstOrDefault()
-                ?? SelectedGame.AddCategory(_appearance.GetString("Str_DefaultCategoryName", "General"));
 
-            foreach (var group in result.Groups)
-            {
-                foreach (var itemModel in group.Items)
-                {
-                    destination.AddItem(itemModel);
-                }
-            }
-            lastTouchedCategory = destination;
-        }
-
-        if (lastTouchedCategory is not null)
-        {
-            SelectedGame.IsExpanded = true;
-            SelectedCategory = lastTouchedCategory;
-        }
+        SelectedGame.IsExpanded = true;
+        SelectedCategory = destination;
 
         OnPropertyChanged(nameof(ShowEmptyCategoryHint));
     }

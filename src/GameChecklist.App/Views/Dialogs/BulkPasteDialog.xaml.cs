@@ -24,7 +24,7 @@ public partial class BulkPasteDialog : Window
             return;
         }
 
-        Submission = new BulkPasteSubmission(ViewModel.ParseResult, ViewModel.AutoCreateCategories);
+        Submission = new BulkPasteSubmission(ViewModel.ParseResult);
         DialogResult = true;
     }
 

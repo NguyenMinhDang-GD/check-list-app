@@ -7,7 +7,6 @@ public sealed class BulkPasteViewModel : ObservableObject
 {
     private readonly AppearanceManager _appearance;
     private string _rawText = string.Empty;
-    private bool _autoCreateCategories = true;
     private BulkParseResult _parseResult = new([], 0, 0, 0, false);
 
     public string CurrentCategoryName { get; }
@@ -32,18 +31,6 @@ public sealed class BulkPasteViewModel : ObservableObject
         }
     }
 
-    public bool AutoCreateCategories
-    {
-        get => _autoCreateCategories;
-        set
-        {
-            if (SetProperty(ref _autoCreateCategories, value))
-            {
-                OnPropertyChanged(nameof(PreviewText));
-            }
-        }
-    }
-
     public BulkParseResult ParseResult => _parseResult;
 
     public bool CanImport => _parseResult.ItemCount > 0;
@@ -57,13 +44,8 @@ public sealed class BulkPasteViewModel : ObservableObject
                 return _appearance.GetString("Str_BulkPreviewEmpty");
             }
 
-            var targetGroups = AutoCreateCategories && _parseResult.HasExplicitHeaders
-                ? _parseResult.CategoryCount
-                : 1;
-
             return _appearance.Format(
                 "Str_BulkPreviewFmt",
-                targetGroups,
                 _parseResult.ItemCount,
                 _parseResult.SubTaskCount);
         }

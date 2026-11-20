@@ -342,55 +342,6 @@
         </Setter>
     </Style>
 
-    <!-- Compact Slider for Opacity -->
-    <Style x:Key="CompactSliderStyle" TargetType="Slider">
-        <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="Slider">
-                    <Grid Height="18" Background="Transparent">
-                        <Border Height="4"
-                                VerticalAlignment="Center"
-                                CornerRadius="2"
-                                Background="{DynamicResource BgProgressTrackBrush}" />
-                        <Track x:Name="PART_Track">
-                            <Track.DecreaseRepeatButton>
-                                <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
-                                    <RepeatButton.Template>
-                                        <ControlTemplate TargetType="RepeatButton">
-                                            <Border Height="4" CornerRadius="2" Background="{DynamicResource AccentPrimaryBrush}" />
-                                        </ControlTemplate>
-                                    </RepeatButton.Template>
-                                </RepeatButton>
-                            </Track.DecreaseRepeatButton>
-                            <Track.IncreaseRepeatButton>
-                                <RepeatButton Command="Slider.IncreaseLarge" Focusable="False">
-                                    <RepeatButton.Template>
-                                        <ControlTemplate TargetType="RepeatButton">
-                                            <Border Height="4" Background="Transparent" />
-                                        </ControlTemplate>
-                                    </RepeatButton.Template>
-                                </RepeatButton>
-                            </Track.IncreaseRepeatButton>
-                            <Track.Thumb>
-                                <Thumb Width="12" Height="12">
-                                    <Thumb.Template>
-                                        <ControlTemplate TargetType="Thumb">
-                                            <Ellipse Fill="{DynamicResource TextPrimaryBrush}"
-                                                     Stroke="{DynamicResource AccentPrimaryBrush}"
-                                                     StrokeThickness="2" />
-                                        </ControlTemplate>
-                                    </Thumb.Template>
-                                </Thumb>
-                            </Track.Thumb>
-                        </Track>
-                    </Grid>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
     <!-- Flat ComboBox for Mini Mode -->
     <Style x:Key="FlatComboBoxStyle" TargetType="ComboBox">
         <Setter Property="Background" Value="{DynamicResource BgSurfaceBrush}" />

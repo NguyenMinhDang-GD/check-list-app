@@ -13,13 +13,10 @@ public sealed record BulkParseResult(
     bool HasExplicitHeaders);
 
 /// <summary>
-/// Parses single-line quick-add text and multi-line Markdown/wiki checklists into structured models.
+/// Parses single-line quick-add text and multi-line checklists into structured models.
 /// </summary>
 public static partial class BulkInputParser
 {
-    [GeneratedRegex(@"^\s*#{1,3}\s+(.+?)\s*$")]
-    private static partial Regex HeadingRegex();
-
     [GeneratedRegex(@"^\s*(?:[-*_]{3,})\s*$")]
     private static partial Regex DividerRegex();
 
@@ -41,11 +38,8 @@ public static partial class BulkInputParser
     [GeneratedRegex(@"[\[(]x(\d+)[\])]", RegexOptions.IgnoreCase)]
     private static partial Regex TargetOnlyCounterRegex();
 
-    [GeneratedRegex(@"(?i)(?:(?<!\S)#missable\b|\[missable\]|\[dễ bỏ lỡ\]|\[de bo lo\])")]
+    [GeneratedRegex(@"(?i)(?:\[missable\]|\[dễ bỏ lỡ\]|\[de bo lo\])")]
     private static partial Regex MissableTokenRegex();
-
-    [GeneratedRegex(@"(?<!\S)#([\p{L}\p{N}_-]+)")]
-    private static partial Regex HashtagRegex();
 
     [GeneratedRegex(@"\s{2,}")]
     private static partial Regex MultiSpaceRegex();
@@ -76,29 +70,13 @@ public static partial class BulkInputParser
         var normalized = rawText.Replace("\r\n", "\n").Replace('\r', '\n');
         var lines = normalized.Split('\n');
 
-        var groups = new List<ParsedCategoryGroup>();
-        ParsedCategoryGroup? currentGroup = null;
+        var items = new List<ChecklistItemModel>();
         ChecklistItemModel? lastItem = null;
-        var hasExplicitHeaders = false;
 
         foreach (var rawLine in lines)
         {
             if (string.IsNullOrWhiteSpace(rawLine) || DividerRegex().IsMatch(rawLine))
             {
-                continue;
-            }
-
-            var headingMatch = HeadingRegex().Match(rawLine);
-            if (headingMatch.Success)
-            {
-                var categoryName = headingMatch.Groups[1].Value.Trim();
-                if (!string.IsNullOrEmpty(categoryName))
-                {
-                    currentGroup = new ParsedCategoryGroup(categoryName, []);
-                    groups.Add(currentGroup);
-                    lastItem = null;
-                    hasExplicitHeaders = true;
-                }
                 continue;
             }
 
@@ -120,28 +98,24 @@ public static partial class BulkInputParser
                 continue;
             }
 
-            if (currentGroup is null)
-            {
-                currentGroup = new ParsedCategoryGroup(null, []);
-                groups.Add(currentGroup);
-            }
-
-            currentGroup.Items.Add(item);
+            items.Add(item);
             lastItem = item;
         }
 
-        // Remove empty header-only groups if they had zero items? Keep them only if they actually had a header and user might expect it, or keep non-empty groups?
-        // Keeping non-empty groups avoids stray empty categories, unless all groups have items. Let's keep groups with Items.Count > 0 or explicit header.
-        var validGroups = groups.Where(g => g.Items.Count > 0 || g.CategoryName is not null).ToList();
-        var itemCount = validGroups.Sum(g => g.Items.Count);
-        var subTaskCount = validGroups.Sum(g => g.Items.Sum(i => i.SubTasks.Count));
+        if (items.Count == 0)
+        {
+            return new BulkParseResult([], 0, 0, 0, false);
+        }
+
+        var group = new ParsedCategoryGroup(null, items);
+        var subTaskCount = items.Sum(i => i.SubTasks.Count);
 
         return new BulkParseResult(
-            validGroups,
-            validGroups.Count,
-            itemCount,
+            [group],
+            1,
+            items.Count,
             subTaskCount,
-            hasExplicitHeaders);
+            false);
     }
 
     private static SubTaskModel? ParseSubTask(string rawLine)
@@ -262,25 +236,11 @@ public static partial class BulkInputParser
             });
         }
 
-        // 5. Extract missable flags
+        // 5. Extract missable flags ([missable] / [dễ bỏ lỡ])
         var isMissable = false;
         body = MissableTokenRegex().Replace(body, _ =>
         {
             isMissable = true;
-            return string.Empty;
-        });
-
-        // 6. Extract remaining #tags
-        var tags = new List<string>();
-        var seenTags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        body = HashtagRegex().Replace(body, match =>
-        {
-            var tag = match.Groups[1].Value.Trim();
-            if (!string.IsNullOrEmpty(tag) && seenTags.Add(tag))
-            {
-                tags.Add(tag);
-            }
             return string.Empty;
         });
 
@@ -310,8 +270,7 @@ public static partial class BulkInputParser
             TargetCount = targetCount,
             Note = note,
             WikiUrl = wikiUrl,
-            IsMissable = isMissable,
-            Tags = tags
+            IsMissable = isMissable
         };
     }
 

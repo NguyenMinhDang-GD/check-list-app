@@ -78,7 +78,6 @@ public sealed class PortableStorageService
         lock (_syncLock)
         {
             var result = LoadWithBackupFallback(SettingsPath, () => new AppSettings());
-            result.Data.Opacity = Math.Clamp(result.Data.Opacity, 0.4, 1.0);
             if (result.Data.Language is not ("vi" or "en"))
             {
                 result.Data.Language = "vi";
@@ -96,7 +95,6 @@ public sealed class PortableStorageService
         ArgumentNullException.ThrowIfNull(settings);
         lock (_syncLock)
         {
-            settings.Opacity = Math.Clamp(settings.Opacity, 0.4, 1.0);
             AtomicWriteJson(SettingsPath, settings);
         }
     }

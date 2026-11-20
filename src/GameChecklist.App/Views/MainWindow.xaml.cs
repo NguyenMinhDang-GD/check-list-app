@@ -19,7 +19,6 @@ public partial class MainWindow : Window
         DataContext = viewModel;
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
-        SourceInitialized += OnSourceInitialized;
         Loaded += OnLoaded;
         LocationChanged += OnBoundsChanged;
         SizeChanged += OnBoundsChanged;
@@ -38,11 +37,6 @@ public partial class MainWindow : Window
         _isSwitchingMode = false;
     }
 
-    private void OnSourceInitialized(object? sender, EventArgs e)
-    {
-        WindowOpacityHelper.ApplyOpacity(this, _viewModel.WindowOpacity);
-    }
-
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         _isWindowReady = true;
@@ -55,10 +49,6 @@ public partial class MainWindow : Window
         {
             case nameof(MainViewModel.IsAlwaysOnTop):
                 Topmost = _viewModel.IsAlwaysOnTop;
-                break;
-
-            case nameof(MainViewModel.WindowOpacity):
-                WindowOpacityHelper.ApplyOpacity(this, _viewModel.WindowOpacity);
                 break;
 
             case nameof(MainViewModel.IsMiniMode):

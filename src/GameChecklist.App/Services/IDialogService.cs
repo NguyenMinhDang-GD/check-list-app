@@ -2,7 +2,7 @@ using GameChecklist.Core.Services;
 
 namespace GameChecklist.App.Services;
 
-public sealed record BulkPasteSubmission(BulkParseResult ParseResult, bool AutoCreateCategories);
+public sealed record BulkPasteSubmission(BulkParseResult ParseResult);
 
 public interface IDialogService
 {
