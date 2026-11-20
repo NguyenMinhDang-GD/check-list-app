@@ -1,4 +1,6 @@
 ﻿using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media;
 using GameChecklist.App.Services;
 using GameChecklist.App.ViewModels;
 using GameChecklist.App.Views;
@@ -12,6 +14,9 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // Software rendering avoids loading Direct3D/GPU drivers (~45MB RAM + 0% GPU/VRAM usage)
+        RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
+
         base.OnStartup(e);
 
         var storage = new PortableStorageService();

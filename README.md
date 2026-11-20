@@ -2,7 +2,7 @@
 
 Ứng dụng checklist siêu nhẹ dành cho Windows 10/11 chuyên theo dõi **tiến độ 100% Completion** trong game offline / RPG (nhiệm vụ, boss, vật phẩm sưu tầm, achievement).
 
-> Lightweight, zero-setup portable Windows checklist app for tracking 100% game completion — ~30–45 MB RAM, 0% idle CPU/GPU, Vietnamese & English UI, Dark & Light themes.
+> Lightweight, zero-setup portable Windows checklist app for tracking 100% game completion — 0% GPU (software-rendered, no Direct3D/VRAM footprint), 0% idle CPU, low RAM (uncompressed single-file memory-mapped `.exe`), Vietnamese & English UI, Dark & Light themes.
 
 ---
 

@@ -22,7 +22,6 @@ $publishArgs = @(
     '-r', 'win-x64',
     '--self-contained', $selfContained,
     '-p:PublishSingleFile=true',
-    '-p:EnableCompressionInSingleFile=true',
     '-p:DebugType=none',
     '-p:DebugSymbols=false',
     '-o', $OutputDir
