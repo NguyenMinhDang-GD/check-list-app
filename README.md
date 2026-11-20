@@ -14,7 +14,7 @@
   - **Nhãn `Dễ bỏ lỡ / Missable`**, tags tùy ý, ghi chú chi tiết và **Link Wiki** (`http://` / `https://`).
 - **Nhập nhanh hàng loạt**:
   - Ô thêm nhanh 1 dòng (`Enter` để tạo ngay).
-  - Hộp thoại **Dán hàng loạt** hỗ trợ dán danh sách nhiều dòng (`- [ ]`, `- [x]`, đánh số), dòng thụt lề làm mục con, bộ đếm `[0/10]`, `[missable]` / `[dễ bỏ lỡ]`, `| ghi chú` và `[Tên](https://...)`.
+  - Hộp thoại **Dán hàng loạt** hỗ trợ dán danh sách nhiều dòng (`- [ ]`, `- [x]`, đánh số), **tự động đánh số thứ tự liên tiếp** (nối tiếp theo số mục hiện có trong nhóm), dòng thụt lề làm mục con, bộ đếm `[0/10]`, `[missable]` / `[dễ bỏ lỡ]`, `| ghi chú` và `[Tên](https://...)`.
 - **Tối ưu khi đang chơi game**:
   - **Ghim nổi (`Always-on-Top`, `Ctrl+Shift+T`)** & **Chế độ Mini (`Ctrl+Shift+M`)**.
   - Không can thiệp vào tiến trình game (**0% tụt FPS**, an toàn anti-cheat).

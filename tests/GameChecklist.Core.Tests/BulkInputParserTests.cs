@@ -30,7 +30,7 @@ public sealed class BulkInputParserTests
         Assert.Equal(5, items.Count);
 
         var seed = items[0];
-        Assert.Equal("Thu thập Golden Seed", seed.Title);
+        Assert.Equal("1. Thu thập Golden Seed", seed.Title);
         Assert.False(seed.IsCompleted);
         Assert.Equal(2, seed.CurrentCount);
         Assert.Equal(5, seed.TargetCount);
@@ -38,25 +38,25 @@ public sealed class BulkInputParserTests
         Assert.Empty(seed.Tags);
 
         var margit = items[1];
-        Assert.Equal("Hạ Margit", margit.Title);
+        Assert.Equal("2. Hạ Margit", margit.Title);
         Assert.True(margit.IsCompleted);
         Assert.Equal(1, margit.CurrentCount);
         Assert.Equal(1, margit.TargetCount);
         Assert.Equal("https://eldenring.wiki.fextralife.com/Margit", margit.WikiUrl);
 
         var blaidd = items[2];
-        Assert.Equal("Chuỗi nhiệm vụ Blaidd", blaidd.Title);
+        Assert.Equal("3. Chuỗi nhiệm vụ Blaidd", blaidd.Title);
         Assert.True(blaidd.IsMissable);
         Assert.False(blaidd.IsCompleted);
         Assert.Equal(2, blaidd.SubTasks.Count);
         Assert.True(blaidd.SubTasks[0].IsCompleted);
-        Assert.Equal("Nói chuyện với Kalé", blaidd.SubTasks[0].Title);
+        Assert.Equal("1. Nói chuyện với Kalé", blaidd.SubTasks[0].Title);
         Assert.False(blaidd.SubTasks[1].IsCompleted);
-        Assert.Equal("Búng tay ở Mistwood Ruins", blaidd.SubTasks[1].Title);
+        Assert.Equal("2. Búng tay ở Mistwood Ruins", blaidd.SubTasks[1].Title);
 
-        Assert.Equal("Castle Morne Boss", items[3].Title);
+        Assert.Equal("4. Castle Morne Boss", items[3].Title);
         Assert.Equal("https://eldenring.wiki.fextralife.com/Leonine", items[3].WikiUrl);
-        Assert.Equal("Irina Letter", items[4].Title);
+        Assert.Equal("5. Irina Letter", items[4].Title);
         Assert.True(items[4].IsMissable);
     }
 
@@ -75,10 +75,27 @@ public sealed class BulkInputParserTests
         Assert.Null(result.Groups[0].CategoryName);
         Assert.Equal(2, result.ItemCount);
 
-        Assert.Equal("## Not a category", result.Groups[0].Items[0].Title);
-        Assert.Equal("Quest #1 #missable #boss", result.Groups[0].Items[1].Title);
+        Assert.Equal("1. ## Not a category", result.Groups[0].Items[0].Title);
+        Assert.Equal("2. Quest #1 #missable #boss", result.Groups[0].Items[1].Title);
         Assert.False(result.Groups[0].Items[1].IsMissable);
         Assert.Empty(result.Groups[0].Items[1].Tags);
+    }
+
+    [Fact]
+    public void ParseBulk_WithStartNumberAndMessyPrefixes_NumbersSequentiallyWithoutDuplicates()
+    {
+        const string input = """
+            - [ ] 15. Margit
+            99. [x] Godrick
+            """;
+
+        var result = BulkInputParser.ParseBulk(input, startNumber: 4);
+
+        Assert.Equal(2, result.ItemCount);
+        Assert.Equal("4. Margit", result.Groups[0].Items[0].Title);
+        Assert.False(result.Groups[0].Items[0].IsCompleted);
+        Assert.Equal("5. Godrick", result.Groups[0].Items[1].Title);
+        Assert.True(result.Groups[0].Items[1].IsCompleted);
     }
 
     [Fact]

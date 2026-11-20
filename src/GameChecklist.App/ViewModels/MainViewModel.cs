@@ -675,18 +675,19 @@ public sealed class MainViewModel : ObservableObject
             return;
         }
 
-        var fallbackCategoryName = SelectedCategory?.Name
+        var existingCategory = SelectedCategory ?? SelectedGame.Categories.FirstOrDefault();
+        var fallbackCategoryName = existingCategory?.Name
             ?? _appearance.GetString("Str_DefaultCategoryName", "General");
+        var startNumber = (existingCategory?.Items.Count ?? 0) + 1;
 
-        var submission = _dialogs.ShowBulkPasteDialog(fallbackCategoryName);
+        var submission = _dialogs.ShowBulkPasteDialog(fallbackCategoryName, startNumber);
         if (submission is null || submission.ParseResult.ItemCount == 0)
         {
             return;
         }
 
         var result = submission.ParseResult;
-        var destination = SelectedCategory
-            ?? SelectedGame.Categories.FirstOrDefault()
+        var destination = existingCategory
             ?? SelectedGame.AddCategory(_appearance.GetString("Str_DefaultCategoryName", "General"));
 
         foreach (var group in result.Groups)

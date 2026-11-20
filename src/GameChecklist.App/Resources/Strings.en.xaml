@@ -70,7 +70,7 @@
     <sys:String x:Key="Str_ConfirmDeleteItemFmt">Are you sure you want to delete "{0}"?</sys:String>
 
     <sys:String x:Key="Str_BulkTitle">Bulk Paste Checklist</sys:String>
-    <sys:String x:Key="Str_BulkHint">Supports multi-line lists (- [ ], - [x], numbered), indented sub-tasks, counters [0/10], [missable], notes after |, and https://... links.</sys:String>
+    <sys:String x:Key="Str_BulkHint">Supports multi-line lists (- [ ], - [x], numbered), auto-numbers goals sequentially on paste, indented sub-tasks, counters [0/10], [missable], notes after |, and https://... links.</sys:String>
     <sys:String x:Key="Str_BulkExample">Example:&#x0a;- [ ] Golden Seed [0/5] | Below glowing saplings&#x0a;- [ ] Blaidd Questline [missable]&#x0a;  - [x] Talk to Kalé&#x0a;  - [ ] Finger Snap at Mistwood Ruins</sys:String>
     <sys:String x:Key="Str_BulkModeCurrentFmt">Adding into current group: {0}</sys:String>
     <sys:String x:Key="Str_BulkPreviewFmt">Will add: {0} goals • {1} sub-tasks</sys:String>

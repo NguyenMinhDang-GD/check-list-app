@@ -70,7 +70,7 @@
     <sys:String x:Key="Str_ConfirmDeleteItemFmt">Bạn có chắc muốn xóa mục "{0}"?</sys:String>
 
     <sys:String x:Key="Str_BulkTitle">Dán checklist hàng loạt</sys:String>
-    <sys:String x:Key="Str_BulkHint">Hỗ trợ danh sách nhiều dòng (- [ ], - [x], đánh số), dòng thụt lề làm bước con, bộ đếm [0/10], [missable], ghi chú sau dấu | và link https://...</sys:String>
+    <sys:String x:Key="Str_BulkHint">Hỗ trợ danh sách nhiều dòng (- [ ], - [x], đánh số), tự động đánh số thứ tự liên tiếp khi dán, dòng thụt lề làm bước con, bộ đếm [0/10], [missable], ghi chú sau dấu | và link https://...</sys:String>
     <sys:String x:Key="Str_BulkExample">Ví dụ:&#x0a;- [ ] Golden Seed [0/5] | Dưới gốc cây vàng nhỏ&#x0a;- [ ] Chuỗi Quest Blaidd [missable]&#x0a;  - [x] Nói chuyện với Kalé&#x0a;  - [ ] Búng tay tại Mistwood Ruins</sys:String>
     <sys:String x:Key="Str_BulkModeCurrentFmt">Sẽ thêm vào nhóm hiện tại: {0}</sys:String>
     <sys:String x:Key="Str_BulkPreviewFmt">Sẽ thêm: {0} mục tiêu • {1} bước con</sys:String>

@@ -60,7 +60,7 @@ public static partial class BulkInputParser
         return ParseTopLevelItem(trimmed);
     }
 
-    public static BulkParseResult ParseBulk(string? rawText)
+    public static BulkParseResult ParseBulk(string? rawText, int startNumber = 1)
     {
         if (string.IsNullOrWhiteSpace(rawText))
         {
@@ -72,6 +72,7 @@ public static partial class BulkInputParser
 
         var items = new List<ChecklistItemModel>();
         ChecklistItemModel? lastItem = null;
+        var nextNumber = Math.Max(1, startNumber);
 
         foreach (var rawLine in lines)
         {
@@ -86,6 +87,7 @@ public static partial class BulkInputParser
                 var subTask = ParseSubTask(rawLine);
                 if (subTask is not null)
                 {
+                    subTask.Title = $"{lastItem.SubTasks.Count + 1}. {subTask.Title}";
                     lastItem.SubTasks.Add(subTask);
                     ProgressCalculator.SyncItemFromSubTasks(lastItem);
                     continue;
@@ -98,6 +100,8 @@ public static partial class BulkInputParser
                 continue;
             }
 
+            item.Title = $"{nextNumber}. {item.Title}";
+            nextNumber++;
             items.Add(item);
             lastItem = item;
         }
@@ -276,19 +280,32 @@ public static partial class BulkInputParser
 
     private static (bool IsCompleted, string Body) StripLeadingPrefix(string line)
     {
-        var cbMatch = CheckboxPrefixRegex().Match(line);
-        if (cbMatch.Success)
+        var isCompleted = false;
+        var current = line;
+
+        for (var pass = 0; pass < 4; pass++)
         {
-            var isDone = cbMatch.Groups[1].Value.Equals("x", StringComparison.OrdinalIgnoreCase);
-            return (isDone, cbMatch.Groups[2].Value);
+            var cbMatch = CheckboxPrefixRegex().Match(current);
+            if (cbMatch.Success)
+            {
+                if (cbMatch.Groups[1].Value.Equals("x", StringComparison.OrdinalIgnoreCase))
+                {
+                    isCompleted = true;
+                }
+                current = cbMatch.Groups[2].Value.TrimStart();
+                continue;
+            }
+
+            var bulletMatch = BulletOrNumberPrefixRegex().Match(current);
+            if (bulletMatch.Success)
+            {
+                current = bulletMatch.Groups[1].Value.TrimStart();
+                continue;
+            }
+
+            break;
         }
 
-        var bulletMatch = BulletOrNumberPrefixRegex().Match(line);
-        if (bulletMatch.Success)
-        {
-            return (false, bulletMatch.Groups[1].Value);
-        }
-
-        return (false, line);
+        return (isCompleted, current);
     }
 }

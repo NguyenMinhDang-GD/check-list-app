@@ -36,9 +36,9 @@ public sealed class WindowDialogService : IDialogService
         dialog.ShowDialog();
     }
 
-    public BulkPasteSubmission? ShowBulkPasteDialog(string currentCategoryName)
+    public BulkPasteSubmission? ShowBulkPasteDialog(string currentCategoryName, int startNumber = 1)
     {
-        var dialog = new BulkPasteDialog(_appearance, currentCategoryName);
+        var dialog = new BulkPasteDialog(_appearance, currentCategoryName, startNumber);
         AttachOwner(dialog);
         return dialog.ShowDialog() == true ? dialog.Submission : null;
     }

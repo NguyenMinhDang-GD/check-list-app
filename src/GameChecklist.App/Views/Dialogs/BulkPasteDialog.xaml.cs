@@ -9,10 +9,10 @@ public partial class BulkPasteDialog : Window
     public BulkPasteViewModel ViewModel { get; }
     public BulkPasteSubmission? Submission { get; private set; }
 
-    public BulkPasteDialog(AppearanceManager appearance, string currentCategoryName)
+    public BulkPasteDialog(AppearanceManager appearance, string currentCategoryName, int startNumber = 1)
     {
         InitializeComponent();
-        ViewModel = new BulkPasteViewModel(appearance, currentCategoryName);
+        ViewModel = new BulkPasteViewModel(appearance, currentCategoryName, startNumber);
         DataContext = ViewModel;
         Loaded += (_, _) => PasteTextBox.Focus();
     }
