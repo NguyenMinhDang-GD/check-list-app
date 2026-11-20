@@ -9,5 +9,5 @@ public interface IDialogService
     string? PromptText(string title, string message, string initialValue = "");
     bool Confirm(string title, string message);
     void ShowInfo(string title, string message);
-    BulkPasteSubmission? ShowBulkPasteDialog(string currentCategoryName, int startNumber = 1);
+    BulkPasteSubmission? ShowBulkPasteDialog(string currentCategoryName);
 }

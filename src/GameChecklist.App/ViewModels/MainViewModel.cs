@@ -36,7 +36,6 @@ public sealed class MainViewModel : ObservableObject
     public ObservableCollection<GameViewModel> Games { get; } = [];
 
     public ICommand AddGameCommand { get; }
-    public ICommand LoadSampleCommand { get; }
     public ICommand RenameGameCommand { get; }
     public ICommand DeleteGameCommand { get; }
 
@@ -80,7 +79,6 @@ public sealed class MainViewModel : ObservableObject
         _saveTimer.Tick += OnSaveTimerTick;
 
         AddGameCommand = new RelayCommand(AddGame);
-        LoadSampleCommand = new RelayCommand(LoadSampleGame);
         RenameGameCommand = new RelayCommand<GameViewModel>(RenameGame);
         DeleteGameCommand = new RelayCommand<GameViewModel>(DeleteGame);
 
@@ -484,19 +482,6 @@ public sealed class MainViewModel : ObservableObject
         MarkDataDirty();
     }
 
-    private void LoadSampleGame()
-    {
-        var sampleModel = SampleDataFactory.CreateSampleGame(_appearance.CurrentLanguage);
-        _store.Games.Add(sampleModel);
-        var gameVm = new GameViewModel(sampleModel, _appearance, OnChecklistMutated);
-        Games.Add(gameVm);
-        OnPropertyChanged(nameof(HasGames));
-
-        SelectedGame = gameVm;
-        SelectedCategory = gameVm.Categories.FirstOrDefault();
-        MarkDataDirty();
-    }
-
     private void RenameGame(GameViewModel? game)
     {
         if (game is null)
@@ -678,9 +663,8 @@ public sealed class MainViewModel : ObservableObject
         var existingCategory = SelectedCategory ?? SelectedGame.Categories.FirstOrDefault();
         var fallbackCategoryName = existingCategory?.Name
             ?? _appearance.GetString("Str_DefaultCategoryName", "General");
-        var startNumber = (existingCategory?.Items.Count ?? 0) + 1;
 
-        var submission = _dialogs.ShowBulkPasteDialog(fallbackCategoryName, startNumber);
+        var submission = _dialogs.ShowBulkPasteDialog(fallbackCategoryName);
         if (submission is null || submission.ParseResult.ItemCount == 0)
         {
             return;

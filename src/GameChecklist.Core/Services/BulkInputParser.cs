@@ -60,7 +60,7 @@ public static partial class BulkInputParser
         return ParseTopLevelItem(trimmed);
     }
 
-    public static BulkParseResult ParseBulk(string? rawText, int startNumber = 1)
+    public static BulkParseResult ParseBulk(string? rawText)
     {
         if (string.IsNullOrWhiteSpace(rawText))
         {
@@ -72,7 +72,6 @@ public static partial class BulkInputParser
 
         var items = new List<ChecklistItemModel>();
         ChecklistItemModel? lastItem = null;
-        var nextNumber = Math.Max(1, startNumber);
 
         foreach (var rawLine in lines)
         {
@@ -87,7 +86,6 @@ public static partial class BulkInputParser
                 var subTask = ParseSubTask(rawLine);
                 if (subTask is not null)
                 {
-                    subTask.Title = $"{lastItem.SubTasks.Count + 1}. {subTask.Title}";
                     lastItem.SubTasks.Add(subTask);
                     ProgressCalculator.SyncItemFromSubTasks(lastItem);
                     continue;
@@ -100,8 +98,6 @@ public static partial class BulkInputParser
                 continue;
             }
 
-            item.Title = $"{nextNumber}. {item.Title}";
-            nextNumber++;
             items.Add(item);
             lastItem = item;
         }

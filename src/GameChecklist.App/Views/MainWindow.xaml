@@ -818,17 +818,11 @@
                                    TextWrapping="Wrap"
                                    TextAlignment="Center"
                                    Margin="0,0,0,18" />
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <Button Content="{DynamicResource Str_CreateFirstGame}"
-                                    Command="{Binding AddGameCommand}"
-                                    Style="{StaticResource PrimaryButtonStyle}"
-                                    Padding="14,8"
-                                    Margin="0,0,10,0" />
-                            <Button Content="{DynamicResource Str_LoadSample}"
-                                    Command="{Binding LoadSampleCommand}"
-                                    Style="{StaticResource GhostButtonStyle}"
-                                    Padding="14,8" />
-                        </StackPanel>
+                        <Button Content="{DynamicResource Str_CreateFirstGame}"
+                                Command="{Binding AddGameCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                HorizontalAlignment="Center"
+                                Padding="14,8" />
                     </StackPanel>
 
                     <!-- Game Has No Selected Category -->
@@ -1158,11 +1152,7 @@
                                Margin="0,0,0,10" />
                     <Button Content="{DynamicResource Str_CreateFirstGame}"
                             Command="{Binding AddGameCommand}"
-                            Style="{StaticResource PrimaryButtonStyle}"
-                            Margin="0,0,0,6" />
-                    <Button Content="{DynamicResource Str_LoadSample}"
-                            Command="{Binding LoadSampleCommand}"
-                            Style="{StaticResource GhostButtonStyle}" />
+                            Style="{StaticResource PrimaryButtonStyle}" />
                 </StackPanel>
 
                 <!-- Mini Active Checklist -->

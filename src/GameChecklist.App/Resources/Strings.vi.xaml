@@ -6,7 +6,7 @@
     <sys:String x:Key="Str_AddGame">+ Game</sys:String>
     <sys:String x:Key="Str_AddCategory">+ Nhóm</sys:String>
     <sys:String x:Key="Str_BulkPaste">Dán hàng loạt</sys:String>
-    <sys:String x:Key="Str_QuickAddPlaceholder">Thêm nhanh mục tiêu + Enter (vd: Golden Seed [0/5] [missable] | ở Limgrave)</sys:String>
+    <sys:String x:Key="Str_QuickAddPlaceholder">Thêm nhanh mục tiêu + Enter...</sys:String>
     <sys:String x:Key="Str_MiniQuickAddPlaceholder">Thêm nhanh mục tiêu + Enter...</sys:String>
     <sys:String x:Key="Str_SearchPlaceholder">Tìm kiếm mục tiêu, ghi chú, tag... (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_HideCompleted">Ẩn đã xong</sys:String>
@@ -30,7 +30,7 @@
     <sys:String x:Key="Str_CounterTarget">Số lượng mục tiêu (0 = tắt bộ đếm)</sys:String>
     <sys:String x:Key="Str_CounterCurrent">Số lượng hiện tại</sys:String>
     <sys:String x:Key="Str_TagsLabel">Nhãn / Tags (cách nhau bằng dấu phẩy)</sys:String>
-    <sys:String x:Key="Str_TagsHint">vd: boss, quest, sưu-tầm</sys:String>
+    <sys:String x:Key="Str_TagsHint">boss, quest, sưu-tầm</sys:String>
     <sys:String x:Key="Str_Note">Ghi chú</sys:String>
     <sys:String x:Key="Str_WikiUrl">Link Wiki / Hướng dẫn (http/https)</sys:String>
     <sys:String x:Key="Str_OpenLink">Mở link</sys:String>
@@ -50,16 +50,15 @@
     <sys:String x:Key="Str_WelcomeTitle">Chào mừng đến với Game Checklist</sys:String>
     <sys:String x:Key="Str_WelcomeSubtitle">Theo dõi tiến độ 100%, boss, nhiệm vụ và vật phẩm sưu tầm — siêu nhẹ, lưu ngay cạnh file chạy.</sys:String>
     <sys:String x:Key="Str_CreateFirstGame">+ Tạo game đầu tiên</sys:String>
-    <sys:String x:Key="Str_LoadSample">+ Nạp 1 checklist mẫu</sys:String>
     <sys:String x:Key="Str_EmptyCategoryHint">Chưa có mục tiêu nào khớp bộ lọc hoặc nhóm này đang trống.</sys:String>
     <sys:String x:Key="Str_SelectCategoryHint">Chọn hoặc tạo một nhóm ở cột bên trái để bắt đầu.</sys:String>
 
     <sys:String x:Key="Str_NewGameTitle">Tạo Game mới</sys:String>
-    <sys:String x:Key="Str_NewGamePrompt">Nhập tên game (vd: Elden Ring, Stardew Valley):</sys:String>
+    <sys:String x:Key="Str_NewGamePrompt">Nhập tên game:</sys:String>
     <sys:String x:Key="Str_RenameGameTitle">Đổi tên Game</sys:String>
     <sys:String x:Key="Str_RenameGamePrompt">Nhập tên mới cho game:</sys:String>
     <sys:String x:Key="Str_NewCategoryTitle">Tạo Nhóm / Khu vực mới</sys:String>
-    <sys:String x:Key="Str_NewCategoryPrompt">Nhập tên nhóm (vd: Limgrave, Bosses, Chương 1):</sys:String>
+    <sys:String x:Key="Str_NewCategoryPrompt">Nhập tên nhóm:</sys:String>
     <sys:String x:Key="Str_RenameCategoryTitle">Đổi tên Nhóm</sys:String>
     <sys:String x:Key="Str_RenameCategoryPrompt">Nhập tên mới cho nhóm:</sys:String>
     <sys:String x:Key="Str_DefaultCategoryName">Chung</sys:String>
@@ -70,8 +69,7 @@
     <sys:String x:Key="Str_ConfirmDeleteItemFmt">Bạn có chắc muốn xóa mục "{0}"?</sys:String>
 
     <sys:String x:Key="Str_BulkTitle">Dán checklist hàng loạt</sys:String>
-    <sys:String x:Key="Str_BulkHint">Hỗ trợ danh sách nhiều dòng (- [ ], - [x], đánh số), tự động đánh số thứ tự liên tiếp khi dán, dòng thụt lề làm bước con, bộ đếm [0/10], [missable], ghi chú sau dấu | và link https://...</sys:String>
-    <sys:String x:Key="Str_BulkExample">Ví dụ:&#x0a;- [ ] Golden Seed [0/5] | Dưới gốc cây vàng nhỏ&#x0a;- [ ] Chuỗi Quest Blaidd [missable]&#x0a;  - [x] Nói chuyện với Kalé&#x0a;  - [ ] Búng tay tại Mistwood Ruins</sys:String>
+    <sys:String x:Key="Str_BulkHint">Hỗ trợ danh sách nhiều dòng (- [ ], - [x], đánh số), dòng thụt lề làm bước con, bộ đếm [0/10], [missable], ghi chú sau dấu | và link https://...</sys:String>
     <sys:String x:Key="Str_BulkModeCurrentFmt">Sẽ thêm vào nhóm hiện tại: {0}</sys:String>
     <sys:String x:Key="Str_BulkPreviewFmt">Sẽ thêm: {0} mục tiêu • {1} bước con</sys:String>
     <sys:String x:Key="Str_BulkPreviewEmpty">Hãy dán danh sách mục tiêu vào ô bên trên.</sys:String>
