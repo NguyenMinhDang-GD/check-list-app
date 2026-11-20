@@ -1,0 +1,1279 @@
+<Window x:Class="GameChecklist.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:GameChecklist.App.ViewModels"
+        Title="{DynamicResource Str_AppTitle}"
+        Width="980"
+        Height="660"
+        MinWidth="760"
+        MinHeight="500"
+        Background="{DynamicResource BgWindowBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome x:Name="AppWindowChrome"
+                      CaptionHeight="36"
+                      ResizeBorderThickness="6"
+                      GlassFrameThickness="0"
+                      CornerRadius="0" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- Reusable Checklist Row Template (Full Mode) -->
+        <DataTemplate x:Key="FullChecklistItemTemplate" DataType="{x:Type vm:ChecklistItemViewModel}">
+            <Border x:Name="CardBorder"
+                    Background="{DynamicResource BgSurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="7"
+                    Padding="10,8"
+                    Margin="0,0,0,6">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Completion CheckBox -->
+                        <CheckBox Grid.Column="0"
+                                  IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                                  Style="{StaticResource ChecklistCheckBoxStyle}"
+                                  VerticalAlignment="Top"
+                                  Margin="0,2,2,0" />
+
+                        <!-- Title, Badges, Note preview -->
+                        <StackPanel Grid.Column="1" Margin="4,0,8,0">
+                            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="ItemTitleText"
+                                           Text="{Binding Title}"
+                                           FontSize="13.5"
+                                           TextWrapping="Wrap"
+                                           TextDecorations="{Binding IsCompleted, Converter={StaticResource BoolToStrike}}"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,6,0" />
+
+                                <!-- Missable Badge -->
+                                <Border Visibility="{Binding IsMissable, Converter={StaticResource BoolToVis}}"
+                                        Background="{DynamicResource MissableBgBrush}"
+                                        CornerRadius="4"
+                                        Padding="6,1"
+                                        Margin="0,1,4,1"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Str_MissableBadge}"
+                                               Foreground="{DynamicResource MissableFgBrush}"
+                                               FontSize="10.5"
+                                               FontWeight="SemiBold" />
+                                </Border>
+
+                                <!-- Tags -->
+                                <ItemsControl ItemsSource="{Binding Tags}" VerticalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource TagBgBrush}"
+                                                    CornerRadius="4"
+                                                    Padding="5,1"
+                                                    Margin="0,1,4,1">
+                                                <TextBlock Text="{Binding StringFormat=#{0}}"
+                                                           Foreground="{DynamicResource TagFgBrush}"
+                                                           FontSize="10.5" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </WrapPanel>
+
+                            <!-- Optional Note Preview -->
+                            <TextBlock Text="{Binding Note}"
+                                       Visibility="{Binding HasNote, Converter={StaticResource BoolToVis}}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="11.5"
+                                       TextWrapping="Wrap"
+                                       MaxHeight="34"
+                                       TextTrimming="CharacterEllipsis"
+                                       Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <!-- Right Action Controls -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top">
+                            <!-- Counter [- 2/5 +] -->
+                            <Border Visibility="{Binding HasCounter, Converter={StaticResource BoolToVis}}"
+                                    Background="{DynamicResource BgInputBrush}"
+                                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="−"
+                                            Command="{Binding DecrementCounterCommand}"
+                                            Style="{StaticResource IconButtonStyle}"
+                                            Width="22" Height="22" Padding="0"
+                                            FontWeight="Bold" />
+                                    <TextBlock Text="{Binding CounterText}"
+                                               FontSize="11.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               VerticalAlignment="Center"
+                                               Margin="4,0" />
+                                    <Button Content="+"
+                                            Command="{Binding IncrementCounterCommand}"
+                                            Style="{StaticResource IconButtonStyle}"
+                                            Width="22" Height="22" Padding="0"
+                                            FontWeight="Bold" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Sub-tasks toggle pill -->
+                            <Button Visibility="{Binding HasSubTasks, Converter={StaticResource BoolToVis}}"
+                                    Command="{Binding ToggleSubTasksExpandedCommand}"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="7,2"
+                                    FontSize="11"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding SubTaskSummaryText}"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <TextBlock Text=" ▾"
+                                               Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Wiki URL button -->
+                            <Button Visibility="{Binding HasWikiUrl, Converter={StaticResource BoolToVis}}"
+                                    Command="{Binding DataContext.OpenWikiUrlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding WikiUrl}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{Binding WikiUrl}"
+                                    Content="🔗"
+                                    Width="26" Height="24" Padding="0"
+                                    VerticalAlignment="Center" />
+
+                            <!-- Edit / Details button -->
+                            <Button Command="{Binding DataContext.OpenItemDetailsCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{DynamicResource Str_Edit}"
+                                    Content="✎"
+                                    Width="26" Height="24" Padding="0"
+                                    VerticalAlignment="Center" />
+
+                            <!-- Delete button -->
+                            <Button Command="{Binding DataContext.DeleteItemCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    ToolTip="{DynamicResource Str_Delete}"
+                                    Content="✕"
+                                    Width="24" Height="24" Padding="0"
+                                    VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Expanded Nested Sub-tasks -->
+                    <ItemsControl ItemsSource="{Binding SubTasks}"
+                                  Visibility="{Binding IsSubTasksExpanded, Converter={StaticResource BoolToVis}}"
+                                  Margin="26,6,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:SubTaskViewModel}">
+                                <CheckBox IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                                          Style="{StaticResource ChecklistCheckBoxStyle}"
+                                          Margin="0,3">
+                                    <TextBlock Text="{Binding Title}"
+                                               FontSize="12.5"
+                                               TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               TextDecorations="{Binding IsCompleted, Converter={StaticResource BoolToStrike}}" />
+                                </CheckBox>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                    <Setter TargetName="ItemTitleText" Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+                    <Setter TargetName="CardBorder" Property="Opacity" Value="0.72" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- Compact Checklist Row Template (Mini Mode) -->
+        <DataTemplate x:Key="MiniChecklistItemTemplate" DataType="{x:Type vm:ChecklistItemViewModel}">
+            <Border x:Name="MiniCardBorder"
+                    Background="{DynamicResource BgSurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="8,6"
+                    Margin="0,0,0,4">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <CheckBox Grid.Column="0"
+                                  IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                                  Style="{StaticResource ChecklistCheckBoxStyle}"
+                                  VerticalAlignment="Top"
+                                  Margin="0,1,2,0" />
+
+                        <StackPanel Grid.Column="1" Margin="2,0,4,0">
+                            <TextBlock x:Name="MiniTitleText"
+                                       Text="{Binding Title}"
+                                       FontSize="12.5"
+                                       TextWrapping="Wrap"
+                                       TextDecorations="{Binding IsCompleted, Converter={StaticResource BoolToStrike}}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                <Border Visibility="{Binding IsMissable, Converter={StaticResource BoolToVis}}"
+                                        Background="{DynamicResource MissableBgBrush}"
+                                        CornerRadius="3"
+                                        Padding="4,0"
+                                        Margin="0,0,4,0">
+                                    <TextBlock Text="{DynamicResource Str_MissableBadge}"
+                                               Foreground="{DynamicResource MissableFgBrush}"
+                                               FontSize="10"
+                                               FontWeight="SemiBold" />
+                                </Border>
+                                <Button Visibility="{Binding HasSubTasks, Converter={StaticResource BoolToVis}}"
+                                        Command="{Binding ToggleSubTasksExpandedCommand}"
+                                        Style="{StaticResource IconButtonStyle}"
+                                        Padding="4,0"
+                                        FontSize="10.5">
+                                    <TextBlock Text="{Binding SubTaskSummaryText}"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Visibility="{Binding HasCounter, Converter={StaticResource BoolToVis}}"
+                                    Background="{DynamicResource BgInputBrush}"
+                                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="−"
+                                            Command="{Binding DecrementCounterCommand}"
+                                            Style="{StaticResource IconButtonStyle}"
+                                            Width="20" Height="20" Padding="0" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding CounterText}"
+                                               FontSize="11"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"
+                                               Margin="3,0" />
+                                    <Button Content="+"
+                                            Command="{Binding IncrementCounterCommand}"
+                                            Style="{StaticResource IconButtonStyle}"
+                                            Width="20" Height="20" Padding="0" FontWeight="Bold" />
+                                </StackPanel>
+                            </Border>
+                            <Button Visibility="{Binding HasWikiUrl, Converter={StaticResource BoolToVis}}"
+                                    Command="{Binding DataContext.OpenWikiUrlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding WikiUrl}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    Content="🔗"
+                                    Width="22" Height="20" Padding="0" Margin="2,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding SubTasks}"
+                                  Visibility="{Binding IsSubTasksExpanded, Converter={StaticResource BoolToVis}}"
+                                  Margin="22,4,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:SubTaskViewModel}">
+                                <CheckBox IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                                          Style="{StaticResource ChecklistCheckBoxStyle}"
+                                          Margin="0,2">
+                                    <TextBlock Text="{Binding Title}"
+                                               FontSize="11.5"
+                                               TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               TextDecorations="{Binding IsCompleted, Converter={StaticResource BoolToStrike}}" />
+                                </CheckBox>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                    <Setter TargetName="MiniTitleText" Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+                    <Setter TargetName="MiniCardBorder" Property="Opacity" Value="0.72" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- Clean Virtualized ListBox Style -->
+        <Style x:Key="ChecklistListBoxStyle" TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0,0,4,0" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+            <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+            <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <ContentPresenter />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="RootBorder"
+            BorderBrush="{DynamicResource BorderSubtleBrush}"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- ==================== TOP CHROME TITLEBAR (FULL MODE) ==================== -->
+            <Border Grid.Row="0"
+                    Visibility="{Binding IsMiniMode, Converter={StaticResource InverseBoolToVis}}"
+                    Background="{DynamicResource BgTitleBarBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="0,0,0,1"
+                    Height="36"
+                    Padding="12,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Title + Active Game Badge + Save Status -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="8" Height="8" CornerRadius="4"
+                                Background="{DynamicResource AccentPrimaryBrush}"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center" />
+                        <TextBlock Text="{DynamicResource Str_AppTitle}"
+                                   FontWeight="SemiBold"
+                                   FontSize="12.5"
+                                   VerticalAlignment="Center" />
+
+                        <Border Visibility="{Binding SelectedGame, Converter={StaticResource NullToVis}}"
+                                Background="{DynamicResource BgSurfaceBrush}"
+                                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="7,1"
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding SelectedGame.Name}"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           MaxWidth="180"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text=" • "
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextMutedBrush}" />
+                                <TextBlock Text="{Binding SelectedGame.ProgressBadgeText}"
+                                           FontSize="11.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AccentPrimaryBrush}" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="{Binding SaveStatusText}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0,0,0" />
+                    </StackPanel>
+
+                    <!-- Right: Controls & Window Buttons -->
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                WindowChrome.IsHitTestVisibleInChrome="True">
+                        <!-- Theme Toggle (Dark/Light) -->
+                        <Button Command="{Binding ToggleThemeCommand}"
+                                Style="{StaticResource GhostButtonStyle}"
+                                ToolTip="{DynamicResource Str_ThemeToggleTooltip}"
+                                Padding="8,3"
+                                FontSize="11.5"
+                                Margin="0,0,5,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="◐ " Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Text="{Binding ThemeToggleText}" />
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Language Toggle (VI/EN) -->
+                        <Button Command="{Binding ToggleLanguageCommand}"
+                                Content="{Binding LanguageToggleText}"
+                                Style="{StaticResource GhostButtonStyle}"
+                                ToolTip="{DynamicResource Str_LanguageTooltip}"
+                                Padding="8,3"
+                                FontSize="11.5"
+                                FontWeight="SemiBold"
+                                Margin="0,0,8,0" />
+
+                        <!-- Opacity Slider -->
+                        <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,8,0"
+                                    ToolTip="{DynamicResource Str_Opacity}">
+                            <TextBlock Text="{DynamicResource Str_Opacity}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextMutedBrush}"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,5,0" />
+                            <Slider Width="64"
+                                    Minimum="0.4"
+                                    Maximum="1.0"
+                                    SmallChange="0.05"
+                                    LargeChange="0.1"
+                                    Value="{Binding WindowOpacity, Mode=TwoWay}"
+                                    Style="{StaticResource CompactSliderStyle}" />
+                            <TextBlock Text="{Binding WindowOpacity, Converter={StaticResource OpacityToPercent}}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       Width="32"
+                                       TextAlignment="Right"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Always On Top Toggle -->
+                        <ToggleButton IsChecked="{Binding IsAlwaysOnTop, Mode=TwoWay}"
+                                      Style="{StaticResource PillToggleButtonStyle}"
+                                      ToolTip="{DynamicResource Str_PinTopTooltip}"
+                                      Padding="8,3"
+                                      FontSize="11.5"
+                                      Margin="0,0,5,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📌 " />
+                                <TextBlock Text="{DynamicResource Str_PinTop}" />
+                            </StackPanel>
+                        </ToggleButton>
+
+                        <!-- Mini Mode Toggle -->
+                        <ToggleButton IsChecked="{Binding IsMiniMode, Mode=TwoWay}"
+                                      Style="{StaticResource PillToggleButtonStyle}"
+                                      ToolTip="{DynamicResource Str_MiniModeTooltip}"
+                                      Padding="8,3"
+                                      FontSize="11.5"
+                                      Margin="0,0,8,0">
+                            <TextBlock Text="{DynamicResource Str_MiniMode}" />
+                        </ToggleButton>
+
+                        <!-- Standard Window Buttons -->
+                        <Button Content="—"
+                                Style="{StaticResource IconButtonStyle}"
+                                Width="28" Height="26" Padding="0"
+                                Click="OnMinimizeClick" />
+                        <Button x:Name="MaximizeButton"
+                                Content="□"
+                                Style="{StaticResource IconButtonStyle}"
+                                Width="28" Height="26" Padding="0"
+                                Click="OnMaximizeRestoreClick" />
+                        <Button Content="✕"
+                                Style="{StaticResource CloseWindowButtonStyle}"
+                                Width="28" Height="26" Padding="0"
+                                Click="OnCloseClick" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ==================== TOP CHROME TITLEBAR (MINI MODE) ==================== -->
+            <Border Grid.Row="0"
+                    Visibility="{Binding IsMiniMode, Converter={StaticResource BoolToVis}}"
+                    Background="{DynamicResource BgTitleBarBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="0,0,0,1"
+                    Height="32"
+                    Padding="6,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Mini Game & Category Selectors -->
+                    <StackPanel Grid.Column="0"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                WindowChrome.IsHitTestVisibleInChrome="True">
+                        <ComboBox ItemsSource="{Binding Games}"
+                                  SelectedItem="{Binding SelectedGame, Mode=TwoWay}"
+                                  DisplayMemberPath="Name"
+                                  Style="{StaticResource FlatComboBoxStyle}"
+                                  MaxWidth="105"
+                                  Margin="0,0,4,0" />
+                        <ComboBox ItemsSource="{Binding SelectedGame.Categories}"
+                                  SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                                  DisplayMemberPath="Name"
+                                  Style="{StaticResource FlatComboBoxStyle}"
+                                  MaxWidth="105" />
+                    </StackPanel>
+
+                    <!-- Mini Right Controls -->
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Slider Width="46"
+                                Minimum="0.4"
+                                Maximum="1.0"
+                                Value="{Binding WindowOpacity, Mode=TwoWay}"
+                                Style="{StaticResource CompactSliderStyle}"
+                                ToolTip="{DynamicResource Str_Opacity}"
+                                Margin="4,0,4,0" />
+                        <ToggleButton IsChecked="{Binding IsAlwaysOnTop, Mode=TwoWay}"
+                                      Style="{StaticResource PillToggleButtonStyle}"
+                                      ToolTip="{DynamicResource Str_PinTopTooltip}"
+                                      Content="📌"
+                                      Padding="5,2"
+                                      FontSize="11"
+                                      Margin="0,0,3,0" />
+                        <Button Command="{Binding ToggleMiniModeCommand}"
+                                Style="{StaticResource IconButtonStyle}"
+                                ToolTip="{DynamicResource Str_FullModeTooltip}"
+                                Content="⤢"
+                                Width="24" Height="24" Padding="0"
+                                FontSize="13" />
+                        <Button Style="{StaticResource CloseWindowButtonStyle}"
+                                Content="✕"
+                                Width="24" Height="24" Padding="0"
+                                Click="OnCloseClick" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ==================== FULL MODE BODY ==================== -->
+            <Grid Grid.Row="1"
+                  Visibility="{Binding IsMiniMode, Converter={StaticResource InverseBoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="244" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Sidebar: Games & Categories -->
+                <Border Grid.Column="0"
+                        Background="{DynamicResource BgSidebarBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="0,0,1,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="12,12,10,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{DynamicResource Str_Games}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Content="{DynamicResource Str_AddGame}"
+                                    Command="{Binding AddGameCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Padding="9,4"
+                                    FontSize="11.5" />
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      Padding="8,0,6,12">
+                            <ItemsControl ItemsSource="{Binding Games}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:GameViewModel}">
+                                        <StackPanel Margin="0,0,0,8">
+                                            <!-- Game Header Row -->
+                                            <Border x:Name="GameBorder"
+                                                    Background="{DynamicResource BgSurfaceBrush}"
+                                                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="6"
+                                                    Padding="6,5">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <ToggleButton Grid.Column="0"
+                                                                  IsChecked="{Binding IsExpanded, Mode=TwoWay}"
+                                                                  Width="18" Height="18"
+                                                                  Background="Transparent"
+                                                                  BorderThickness="0"
+                                                                  Cursor="Hand"
+                                                                  VerticalAlignment="Center">
+                                                        <ToggleButton.Template>
+                                                            <ControlTemplate TargetType="ToggleButton">
+                                                                <Border Background="Transparent">
+                                                                    <TextBlock x:Name="Arrow"
+                                                                               Text="▾"
+                                                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                               HorizontalAlignment="Center"
+                                                                               VerticalAlignment="Center" />
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsChecked" Value="False">
+                                                                        <Setter TargetName="Arrow" Property="Text" Value="▸" />
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </ToggleButton.Template>
+                                                    </ToggleButton>
+
+                                                    <Button Grid.Column="1"
+                                                            Command="{Binding DataContext.SelectGameCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            HorizontalContentAlignment="Left"
+                                                            Cursor="Hand"
+                                                            Padding="4,1">
+                                                        <Button.Template>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border Background="Transparent">
+                                                                    <ContentPresenter />
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Button.Template>
+                                                        <StackPanel>
+                                                            <TextBlock Text="{Binding Name}"
+                                                                       FontWeight="SemiBold"
+                                                                       FontSize="12.5"
+                                                                       TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}">
+                                                                <Run Text="{Binding ProgressFractionText, Mode=OneWay}" />
+                                                                <Run Text=" • " />
+                                                                <Run Text="{Binding ProgressBadgeText, Mode=OneWay}" />
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                    </Button>
+
+                                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Button Command="{Binding DataContext.AddCategoryCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource IconButtonStyle}"
+                                                                ToolTip="{DynamicResource Str_AddCategory}"
+                                                                Content="+"
+                                                                Width="20" Height="20" Padding="0" FontWeight="Bold" />
+                                                        <Button Command="{Binding DataContext.RenameGameCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource IconButtonStyle}"
+                                                                ToolTip="{DynamicResource Str_Rename}"
+                                                                Content="✎"
+                                                                Width="20" Height="20" Padding="0" FontSize="11" />
+                                                        <Button Command="{Binding DataContext.DeleteGameCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource IconButtonStyle}"
+                                                                ToolTip="{DynamicResource Str_Delete}"
+                                                                Content="✕"
+                                                                Width="20" Height="20" Padding="0" FontSize="10.5" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+
+                                            <!-- Categories inside Game -->
+                                            <ItemsControl ItemsSource="{Binding Categories}"
+                                                          Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVis}}"
+                                                          Margin="10,4,0,0">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate DataType="{x:Type vm:CategoryViewModel}">
+                                                        <Border x:Name="CatBorder"
+                                                                CornerRadius="5"
+                                                                Margin="0,1"
+                                                                Padding="6,4"
+                                                                Background="Transparent">
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <Button Grid.Column="0"
+                                                                        Command="{Binding DataContext.SelectCategoryCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Background="Transparent"
+                                                                        BorderThickness="0"
+                                                                        Cursor="Hand"
+                                                                        HorizontalContentAlignment="Stretch">
+                                                                    <Button.Template>
+                                                                        <ControlTemplate TargetType="Button">
+                                                                            <Border Background="Transparent">
+                                                                                <ContentPresenter />
+                                                                            </Border>
+                                                                        </ControlTemplate>
+                                                                    </Button.Template>
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="*" />
+                                                                            <ColumnDefinition Width="Auto" />
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <TextBlock x:Name="CatNameText"
+                                                                                   Grid.Column="0"
+                                                                                   Text="{Binding Name}"
+                                                                                   FontSize="12"
+                                                                                   TextTrimming="CharacterEllipsis"
+                                                                                   VerticalAlignment="Center" />
+                                                                        <TextBlock Grid.Column="1"
+                                                                                   Text="{Binding ProgressFractionText}"
+                                                                                   FontSize="11"
+                                                                                   Foreground="{DynamicResource TextMutedBrush}"
+                                                                                   Margin="6,0,4,0"
+                                                                                   VerticalAlignment="Center" />
+                                                                    </Grid>
+                                                                </Button>
+
+                                                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                                    <Button Command="{Binding DataContext.RenameCategoryCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                            CommandParameter="{Binding}"
+                                                                            Style="{StaticResource IconButtonStyle}"
+                                                                            ToolTip="{DynamicResource Str_Rename}"
+                                                                            Content="✎"
+                                                                            Width="18" Height="18" Padding="0" FontSize="10" />
+                                                                    <Button Command="{Binding DataContext.DeleteCategoryCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                            CommandParameter="{Binding}"
+                                                                            Style="{StaticResource IconButtonStyle}"
+                                                                            ToolTip="{DynamicResource Str_Delete}"
+                                                                            Content="✕"
+                                                                            Width="18" Height="18" Padding="0" FontSize="10" />
+                                                                </StackPanel>
+                                                            </Grid>
+                                                        </Border>
+                                                        <DataTemplate.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter TargetName="CatBorder" Property="Background" Value="{DynamicResource BgHoverBrush}" />
+                                                            </Trigger>
+                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                <Setter TargetName="CatBorder" Property="Background" Value="{DynamicResource BgSelectedBrush}" />
+                                                                <Setter TargetName="CatNameText" Property="FontWeight" Value="SemiBold" />
+                                                            </DataTrigger>
+                                                        </DataTemplate.Triggers>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                <Setter TargetName="GameBorder" Property="BorderBrush" Value="{DynamicResource AccentPrimaryBrush}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- Center Workspace -->
+                <Grid Grid.Column="1" Margin="16,12,16,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Notice Banner (e.g., Backup recovered / Fallback path) -->
+                    <Border Grid.Row="0"
+                            Visibility="{Binding HasNotice, Converter={StaticResource BoolToVis}}"
+                            Background="{DynamicResource MissableBgBrush}"
+                            BorderBrush="{DynamicResource MissableFgBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="10,7"
+                            Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding NoticeMessage}"
+                                       Foreground="{DynamicResource MissableFgBrush}"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Content="✕"
+                                    Command="{Binding DismissNoticeCommand}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    Width="22" Height="22" Padding="0" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Empty Welcome State (0 Games) -->
+                    <StackPanel Grid.Row="1"
+                                Visibility="{Binding HasGames, Converter={StaticResource InverseBoolToVis}}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                MaxWidth="440">
+                        <TextBlock Text="{DynamicResource Str_WelcomeTitle}"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   Margin="0,0,0,8" />
+                        <TextBlock Text="{DynamicResource Str_WelcomeSubtitle}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="13"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   Margin="0,0,0,18" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Content="{DynamicResource Str_CreateFirstGame}"
+                                    Command="{Binding AddGameCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Padding="14,8"
+                                    Margin="0,0,10,0" />
+                            <Button Content="{DynamicResource Str_LoadSample}"
+                                    Command="{Binding LoadSampleCommand}"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    Padding="14,8" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Game Has No Selected Category -->
+                    <StackPanel Grid.Row="1"
+                                Visibility="{Binding HasGames, Converter={StaticResource BoolToVis}}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center">
+                        <StackPanel Visibility="{Binding HasSelectedCategory, Converter={StaticResource InverseBoolToVis}}">
+                            <TextBlock Text="{DynamicResource Str_SelectCategoryHint}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="13"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,12" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Content="{DynamicResource Str_AddCategory}"
+                                        Command="{Binding AddCategoryCommand}"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Margin="0,0,8,0" />
+                                <Button Content="{DynamicResource Str_BulkPaste}"
+                                        Command="{Binding OpenBulkPasteCommand}"
+                                        Style="{StaticResource GhostButtonStyle}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Active Category Checklist Workspace -->
+                    <Grid Grid.Row="1"
+                          Visibility="{Binding HasSelectedCategory, Converter={StaticResource BoolToVis}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Category Header + Progress -->
+                        <Grid Grid.Row="0" Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SelectedCategory.Name}"
+                                               FontSize="18"
+                                               FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding SelectedCategory.ProgressDisplayText}"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               FontSize="12.5"
+                                               VerticalAlignment="Bottom"
+                                               Margin="10,0,0,2" />
+                                </StackPanel>
+                                <ProgressBar Style="{StaticResource FlatProgressBarStyle}"
+                                             Minimum="0"
+                                             Maximum="100"
+                                             Value="{Binding SelectedCategory.ProgressPercentage, Mode=OneWay}"
+                                             Margin="0,6,0,0" />
+                            </StackPanel>
+
+                            <Button Grid.Column="1"
+                                    Content="{DynamicResource Str_BulkPaste}"
+                                    Command="{Binding OpenBulkPasteCommand}"
+                                    Style="{StaticResource GhostButtonStyle}"
+                                    VerticalAlignment="Center" />
+                        </Grid>
+
+                        <!-- Search + Filter Strip -->
+                        <Grid Grid.Row="1" Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="SearchBox"
+                                     Grid.Column="0"
+                                     Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                     Tag="{DynamicResource Str_SearchPlaceholder}"
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     Margin="0,0,8,0" />
+
+                            <ToggleButton Grid.Column="1"
+                                          IsChecked="{Binding HideCompleted, Mode=TwoWay}"
+                                          Content="{DynamicResource Str_HideCompleted}"
+                                          Style="{StaticResource PillToggleButtonStyle}"
+                                          Margin="0,0,6,0" />
+
+                            <ToggleButton Grid.Column="2"
+                                          IsChecked="{Binding OnlyMissable, Mode=TwoWay}"
+                                          Content="{DynamicResource Str_OnlyMissable}"
+                                          Style="{StaticResource PillToggleButtonStyle}" />
+                        </Grid>
+
+                        <!-- Quick-Add Bar -->
+                        <Grid Grid.Row="2" Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding QuickAddText, UpdateSourceTrigger=PropertyChanged}"
+                                     Tag="{DynamicResource Str_QuickAddPlaceholder}"
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     Margin="0,0,8,0">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Return" Command="{Binding QuickAddItemCommand}" />
+                                </TextBox.InputBindings>
+                            </TextBox>
+
+                            <Button Grid.Column="1"
+                                    Content="{DynamicResource Str_Add}"
+                                    Command="{Binding QuickAddItemCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    MinWidth="72" />
+                        </Grid>
+
+                        <!-- Checklist Items (Virtualized ListBox, NOT inside outer ScrollViewer!) -->
+                        <Grid Grid.Row="3">
+                            <ListBox ItemsSource="{Binding ItemsView}"
+                                     ItemTemplate="{StaticResource FullChecklistItemTemplate}"
+                                     Style="{StaticResource ChecklistListBoxStyle}" />
+
+                            <TextBlock Text="{DynamicResource Str_EmptyCategoryHint}"
+                                       Visibility="{Binding ShowEmptyCategoryHint, Converter={StaticResource BoolToVis}}"
+                                       Foreground="{DynamicResource TextMutedBrush}"
+                                       FontSize="13"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False" />
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                <!-- Right Collapsible Item Detail Drawer -->
+                <Border Grid.Column="2"
+                        Width="296"
+                        Visibility="{Binding IsDetailPanelOpen, Converter={StaticResource BoolToVis}}"
+                        Background="{DynamicResource BgSidebarBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="1,0,0,0"
+                        Padding="14,12">
+                    <Grid DataContext="{Binding SelectedItem}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="{DynamicResource Str_Details}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center" />
+                            <Button HorizontalAlignment="Right"
+                                    Command="{Binding DataContext.CloseDetailPanelCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    Style="{StaticResource IconButtonStyle}"
+                                    Content="✕"
+                                    Width="24" Height="24" Padding="0" />
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <!-- Title -->
+                                <TextBlock Text="{DynamicResource Str_Title}"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="0,0,0,4" />
+                                <TextBox Text="{Binding Title, UpdateSourceTrigger=LostFocus}"
+                                         Style="{StaticResource ModernTextBoxStyle}"
+                                         TextWrapping="Wrap"
+                                         Margin="0,0,0,10" />
+
+                                <!-- Missable Toggle -->
+                                <CheckBox IsChecked="{Binding IsMissable, Mode=TwoWay}"
+                                          Content="{DynamicResource Str_IsMissableCheck}"
+                                          Style="{StaticResource ChecklistCheckBoxStyle}"
+                                          FontSize="12.5"
+                                          Margin="0,0,0,12" />
+
+                                <!-- Counter Target / Current -->
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="90" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource Str_CounterTarget}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,0,0,4" />
+                                        <TextBox Text="{Binding TargetCountText, UpdateSourceTrigger=LostFocus}"
+                                                 Style="{StaticResource ModernTextBoxStyle}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2"
+                                                IsEnabled="{Binding HasCounter}">
+                                        <TextBlock Text="{DynamicResource Str_CounterCurrent}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,0,0,4" />
+                                        <TextBox Text="{Binding CurrentCountText, UpdateSourceTrigger=LostFocus}"
+                                                 Style="{StaticResource ModernTextBoxStyle}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Tags -->
+                                <TextBlock Text="{DynamicResource Str_TagsLabel}"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="0,0,0,4" />
+                                <TextBox Text="{Binding TagsText, UpdateSourceTrigger=LostFocus}"
+                                         Tag="{DynamicResource Str_TagsHint}"
+                                         Style="{StaticResource ModernTextBoxStyle}"
+                                         Margin="0,0,0,10" />
+
+                                <!-- Note -->
+                                <TextBlock Text="{DynamicResource Str_Note}"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="0,0,0,4" />
+                                <TextBox Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource ModernTextBoxStyle}"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         MinHeight="68"
+                                         MaxHeight="140"
+                                         VerticalContentAlignment="Top"
+                                         VerticalScrollBarVisibility="Auto"
+                                         Margin="0,0,0,10" />
+
+                                <!-- Wiki URL -->
+                                <TextBlock Text="{DynamicResource Str_WikiUrl}"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="0,0,0,4" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Grid.Column="0"
+                                             Text="{Binding WikiUrl, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource ModernTextBoxStyle}"
+                                             Margin="0,0,6,0" />
+                                    <Button Grid.Column="1"
+                                            Content="{DynamicResource Str_OpenLink}"
+                                            Command="{Binding DataContext.OpenWikiUrlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding WikiUrl}"
+                                            Style="{StaticResource GhostButtonStyle}"
+                                            Padding="8,5" />
+                                </Grid>
+
+                                <!-- Sub-tasks -->
+                                <TextBlock Text="{DynamicResource Str_SubTasks}"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="0,0,0,6" />
+                                <ItemsControl ItemsSource="{Binding SubTasks}" Margin="0,0,0,8">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type vm:SubTaskViewModel}">
+                                            <Grid Margin="0,0,0,4">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox Grid.Column="0"
+                                                          IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                                                          Style="{StaticResource ChecklistCheckBoxStyle}">
+                                                    <TextBlock Text="{Binding Title}"
+                                                               FontSize="12"
+                                                               TextWrapping="Wrap"
+                                                               TextDecorations="{Binding IsCompleted, Converter={StaticResource BoolToStrike}}" />
+                                                </CheckBox>
+                                                <Button Grid.Column="1"
+                                                        Command="{Binding DataContext.SelectedItem.DeleteSubTaskCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource IconButtonStyle}"
+                                                        Content="✕"
+                                                        Width="20" Height="20" Padding="0" FontSize="10" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Grid.Column="0"
+                                             Text="{Binding NewSubTaskText, UpdateSourceTrigger=PropertyChanged}"
+                                             Tag="{DynamicResource Str_AddSubTaskPlaceholder}"
+                                             Style="{StaticResource ModernTextBoxStyle}"
+                                             Margin="0,0,6,0">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Return" Command="{Binding AddSubTaskCommand}" />
+                                        </TextBox.InputBindings>
+                                    </TextBox>
+                                    <Button Grid.Column="1"
+                                            Content="+"
+                                            Command="{Binding AddSubTaskCommand}"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Width="32" Height="32" Padding="0" />
+                                </Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ==================== MINI MODE BODY ==================== -->
+            <Grid Grid.Row="1"
+                  Visibility="{Binding IsMiniMode, Converter={StaticResource BoolToVis}}"
+                  Margin="8">
+                <!-- Mini Empty State -->
+                <StackPanel Visibility="{Binding HasGames, Converter={StaticResource InverseBoolToVis}}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Str_WelcomeTitle}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               TextAlignment="Center"
+                               Margin="0,0,0,10" />
+                    <Button Content="{DynamicResource Str_CreateFirstGame}"
+                            Command="{Binding AddGameCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="0,0,0,6" />
+                    <Button Content="{DynamicResource Str_LoadSample}"
+                            Command="{Binding LoadSampleCommand}"
+                            Style="{StaticResource GhostButtonStyle}" />
+                </StackPanel>
+
+                <!-- Mini Active Checklist -->
+                <Grid Visibility="{Binding HasGames, Converter={StaticResource BoolToVis}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Mini Progress + Filters -->
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                            <TextBlock Text="{Binding SelectedCategory.ProgressDisplayText}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       Margin="0,0,0,3" />
+                            <ProgressBar Style="{StaticResource FlatProgressBarStyle}"
+                                         Height="4"
+                                         Minimum="0" Maximum="100"
+                                         Value="{Binding SelectedCategory.ProgressPercentage, Mode=OneWay}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <ToggleButton IsChecked="{Binding HideCompleted, Mode=TwoWay}"
+                                          Content="{DynamicResource Str_HideCompleted}"
+                                          Style="{StaticResource PillToggleButtonStyle}"
+                                          Padding="6,2" FontSize="10.5"
+                                          Margin="0,0,4,0" />
+                            <ToggleButton IsChecked="{Binding OnlyMissable, Mode=TwoWay}"
+                                          Content="{DynamicResource Str_OnlyMissable}"
+                                          Style="{StaticResource PillToggleButtonStyle}"
+                                          Padding="6,2" FontSize="10.5" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Mini Search -->
+                    <TextBox Grid.Row="1"
+                             Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="{DynamicResource Str_SearchPlaceholder}"
+                             Style="{StaticResource ModernTextBoxStyle}"
+                             FontSize="12"
+                             Padding="8,4"
+                             Margin="0,0,0,6" />
+
+                    <!-- Mini Quick Add -->
+                    <TextBox Grid.Row="2"
+                             Text="{Binding QuickAddText, UpdateSourceTrigger=PropertyChanged}"
+                             Tag="{DynamicResource Str_MiniQuickAddPlaceholder}"
+                             Style="{StaticResource ModernTextBoxStyle}"
+                             FontSize="12"
+                             Padding="8,4"
+                             Margin="0,0,0,6">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Return" Command="{Binding QuickAddItemCommand}" />
+                        </TextBox.InputBindings>
+                    </TextBox>
+
+                    <!-- Mini Virtualized ListBox -->
+                    <Grid Grid.Row="3">
+                        <ListBox ItemsSource="{Binding ItemsView}"
+                                 ItemTemplate="{StaticResource MiniChecklistItemTemplate}"
+                                 Style="{StaticResource ChecklistListBoxStyle}" />
+                        <TextBlock Text="{DynamicResource Str_EmptyCategoryHint}"
+                                   Visibility="{Binding ShowEmptyCategoryHint, Converter={StaticResource BoolToVis}}"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False" />
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

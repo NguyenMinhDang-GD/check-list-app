@@ -1,0 +1,90 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="Str_AppTitle">Game Checklist</sys:String>
+    <sys:String x:Key="Str_Games">Danh sách Game</sys:String>
+    <sys:String x:Key="Str_AddGame">+ Game</sys:String>
+    <sys:String x:Key="Str_AddCategory">+ Nhóm</sys:String>
+    <sys:String x:Key="Str_BulkPaste">Dán hàng loạt</sys:String>
+    <sys:String x:Key="Str_QuickAddPlaceholder">Thêm nhanh mục tiêu + Enter (vd: Golden Seed [0/5] #missable | ở Limgrave)</sys:String>
+    <sys:String x:Key="Str_MiniQuickAddPlaceholder">Thêm nhanh mục tiêu + Enter...</sys:String>
+    <sys:String x:Key="Str_SearchPlaceholder">Tìm kiếm mục tiêu, ghi chú, tag... (Ctrl+F)</sys:String>
+    <sys:String x:Key="Str_HideCompleted">Ẩn đã xong</sys:String>
+    <sys:String x:Key="Str_OnlyMissable">Dễ bỏ lỡ</sys:String>
+    <sys:String x:Key="Str_MissableBadge">Dễ bỏ lỡ</sys:String>
+    <sys:String x:Key="Str_PinTop">Ghim</sys:String>
+    <sys:String x:Key="Str_PinTopTooltip">Ghim cửa sổ nổi lên trên game (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_MiniMode">Mini</sys:String>
+    <sys:String x:Key="Str_MiniModeTooltip">Chuyển sang Chế độ Mini gọn nhẹ (Ctrl+Shift+M)</sys:String>
+    <sys:String x:Key="Str_FullMode">Mở rộng</sys:String>
+    <sys:String x:Key="Str_FullModeTooltip">Quay lại giao diện đầy đủ (Ctrl+Shift+M)</sys:String>
+    <sys:String x:Key="Str_Opacity">Độ mờ</sys:String>
+    <sys:String x:Key="Str_ThemeToggleTooltip">Đổi giao diện Sáng / Tối</sys:String>
+    <sys:String x:Key="Str_ThemeDarkLabel">Tối</sys:String>
+    <sys:String x:Key="Str_ThemeLightLabel">Sáng</sys:String>
+    <sys:String x:Key="Str_LanguageLabel">VI</sys:String>
+    <sys:String x:Key="Str_LanguageTooltip">Đổi ngôn ngữ Tiếng Việt / English</sys:String>
+
+    <sys:String x:Key="Str_Details">Chi tiết mục tiêu</sys:String>
+    <sys:String x:Key="Str_Title">Tên mục tiêu</sys:String>
+    <sys:String x:Key="Str_IsMissableCheck">Đánh dấu Dễ bỏ lỡ (Missable)</sys:String>
+    <sys:String x:Key="Str_CounterTarget">Số lượng mục tiêu (0 = tắt bộ đếm)</sys:String>
+    <sys:String x:Key="Str_CounterCurrent">Số lượng hiện tại</sys:String>
+    <sys:String x:Key="Str_TagsLabel">Nhãn / Tags (cách nhau bằng dấu phẩy)</sys:String>
+    <sys:String x:Key="Str_TagsHint">vd: boss, quest, sưu-tầm</sys:String>
+    <sys:String x:Key="Str_Note">Ghi chú</sys:String>
+    <sys:String x:Key="Str_WikiUrl">Link Wiki / Hướng dẫn (http/https)</sys:String>
+    <sys:String x:Key="Str_OpenLink">Mở link</sys:String>
+    <sys:String x:Key="Str_InvalidUrlTitle">Link không hợp lệ</sys:String>
+    <sys:String x:Key="Str_InvalidUrlMessage">Chỉ hỗ trợ mở đường dẫn web bắt đầu bằng http:// hoặc https://.</sys:String>
+    <sys:String x:Key="Str_SubTasks">Các bước nhỏ (Sub-tasks)</sys:String>
+    <sys:String x:Key="Str_AddSubTaskPlaceholder">Thêm bước con + Enter...</sys:String>
+    <sys:String x:Key="Str_Delete">Xóa</sys:String>
+    <sys:String x:Key="Str_Rename">Đổi tên</sys:String>
+    <sys:String x:Key="Str_Cancel">Hủy</sys:String>
+    <sys:String x:Key="Str_Save">Lưu</sys:String>
+    <sys:String x:Key="Str_Add">Thêm</sys:String>
+    <sys:String x:Key="Str_Close">Đóng</sys:String>
+    <sys:String x:Key="Str_Edit">Sửa</sys:String>
+    <sys:String x:Key="Str_OK">Đồng ý</sys:String>
+
+    <sys:String x:Key="Str_WelcomeTitle">Chào mừng đến với Game Checklist</sys:String>
+    <sys:String x:Key="Str_WelcomeSubtitle">Theo dõi tiến độ 100%, boss, nhiệm vụ và vật phẩm sưu tầm — siêu nhẹ, lưu ngay cạnh file chạy.</sys:String>
+    <sys:String x:Key="Str_CreateFirstGame">+ Tạo game đầu tiên</sys:String>
+    <sys:String x:Key="Str_LoadSample">+ Nạp 1 checklist mẫu</sys:String>
+    <sys:String x:Key="Str_EmptyCategoryHint">Chưa có mục tiêu nào khớp bộ lọc hoặc nhóm này đang trống.</sys:String>
+    <sys:String x:Key="Str_SelectCategoryHint">Chọn hoặc tạo một nhóm ở cột bên trái để bắt đầu.</sys:String>
+
+    <sys:String x:Key="Str_NewGameTitle">Tạo Game mới</sys:String>
+    <sys:String x:Key="Str_NewGamePrompt">Nhập tên game (vd: Elden Ring, Stardew Valley):</sys:String>
+    <sys:String x:Key="Str_RenameGameTitle">Đổi tên Game</sys:String>
+    <sys:String x:Key="Str_RenameGamePrompt">Nhập tên mới cho game:</sys:String>
+    <sys:String x:Key="Str_NewCategoryTitle">Tạo Nhóm / Khu vực mới</sys:String>
+    <sys:String x:Key="Str_NewCategoryPrompt">Nhập tên nhóm (vd: Limgrave, Bosses, Chương 1):</sys:String>
+    <sys:String x:Key="Str_RenameCategoryTitle">Đổi tên Nhóm</sys:String>
+    <sys:String x:Key="Str_RenameCategoryPrompt">Nhập tên mới cho nhóm:</sys:String>
+    <sys:String x:Key="Str_DefaultCategoryName">Chung</sys:String>
+
+    <sys:String x:Key="Str_ConfirmDeleteTitle">Xác nhận xóa</sys:String>
+    <sys:String x:Key="Str_ConfirmDeleteGameFmt">Bạn có chắc muốn xóa game "{0}" cùng toàn bộ nhóm và mục tiêu bên trong?</sys:String>
+    <sys:String x:Key="Str_ConfirmDeleteCategoryFmt">Bạn có chắc muốn xóa nhóm "{0}" ({1} mục tiêu)?</sys:String>
+    <sys:String x:Key="Str_ConfirmDeleteItemFmt">Bạn có chắc muốn xóa mục "{0}"?</sys:String>
+
+    <sys:String x:Key="Str_BulkTitle">Dán checklist hàng loạt</sys:String>
+    <sys:String x:Key="Str_BulkHint">Hỗ trợ Markdown (# Nhóm, - [ ], - [x]), dòng thụt lề làm mục con, bộ đếm [0/10], #missable, #tag, ghi chú sau dấu | và link https://...</sys:String>
+    <sys:String x:Key="Str_BulkExample">Ví dụ:&#x0a;## Limgrave&#x0a;- [ ] Golden Seed [0/5] #upgrade | Dưới gốc cây vàng nhỏ&#x0a;- [ ] Chuỗi Quest Blaidd #missable&#x0a;  - [x] Nói chuyện với Kalé&#x0a;  - [ ] Búng tay tại Mistwood Ruins</sys:String>
+    <sys:String x:Key="Str_BulkModeAuto">Tự tạo nhóm mới từ dòng tiêu đề (# / ##) nếu có</sys:String>
+    <sys:String x:Key="Str_BulkModeCurrentFmt">Thêm tất cả vào nhóm hiện tại: {0}</sys:String>
+    <sys:String x:Key="Str_BulkPreviewFmt">Sẽ thêm: {0} nhóm • {1} mục tiêu • {2} bước con</sys:String>
+    <sys:String x:Key="Str_BulkPreviewEmpty">Hãy dán danh sách mục tiêu vào ô bên trên.</sys:String>
+    <sys:String x:Key="Str_BulkImportButton">Thêm vào checklist</sys:String>
+
+    <sys:String x:Key="Str_Saved">Đã lưu</sys:String>
+    <sys:String x:Key="Str_Saving">Đang lưu...</sys:String>
+    <sys:String x:Key="Str_SaveFailed">Lỗi ghi file</sys:String>
+    <sys:String x:Key="Str_BackupRecoveredNotice">File dữ liệu chính bị lỗi nên đã tự khôi phục từ bản sao lưu (.bak).</sys:String>
+    <sys:String x:Key="Str_FallbackStorageNotice">Thư mục cạnh .exe chỉ đọc; dữ liệu được lưu tạm vào LocalAppData.</sys:String>
+    <sys:String x:Key="Str_SubTasksCountFmt">{0}/{1} bước</sys:String>
+    <sys:String x:Key="Str_NoGameSelected">Chưa chọn game</sys:String>
+    <sys:String x:Key="Str_NoCategorySelected">Chưa có nhóm</sys:String>
+</ResourceDictionary>

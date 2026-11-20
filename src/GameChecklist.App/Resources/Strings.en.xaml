@@ -1,0 +1,90 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="Str_AppTitle">Game Checklist</sys:String>
+    <sys:String x:Key="Str_Games">Games</sys:String>
+    <sys:String x:Key="Str_AddGame">+ Game</sys:String>
+    <sys:String x:Key="Str_AddCategory">+ Group</sys:String>
+    <sys:String x:Key="Str_BulkPaste">Bulk Paste</sys:String>
+    <sys:String x:Key="Str_QuickAddPlaceholder">Quick add goal + Enter (e.g. Golden Seed [0/5] #missable | in Limgrave)</sys:String>
+    <sys:String x:Key="Str_MiniQuickAddPlaceholder">Quick add goal + Enter...</sys:String>
+    <sys:String x:Key="Str_SearchPlaceholder">Search goals, notes, tags... (Ctrl+F)</sys:String>
+    <sys:String x:Key="Str_HideCompleted">Hide done</sys:String>
+    <sys:String x:Key="Str_OnlyMissable">Missable</sys:String>
+    <sys:String x:Key="Str_MissableBadge">Missable</sys:String>
+    <sys:String x:Key="Str_PinTop">Pin</sys:String>
+    <sys:String x:Key="Str_PinTopTooltip">Keep window Always-on-Top over your game (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_MiniMode">Mini</sys:String>
+    <sys:String x:Key="Str_MiniModeTooltip">Switch to compact Mini Mode (Ctrl+Shift+M)</sys:String>
+    <sys:String x:Key="Str_FullMode">Expand</sys:String>
+    <sys:String x:Key="Str_FullModeTooltip">Return to Full Mode (Ctrl+Shift+M)</sys:String>
+    <sys:String x:Key="Str_Opacity">Opacity</sys:String>
+    <sys:String x:Key="Str_ThemeToggleTooltip">Toggle Dark / Light theme</sys:String>
+    <sys:String x:Key="Str_ThemeDarkLabel">Dark</sys:String>
+    <sys:String x:Key="Str_ThemeLightLabel">Light</sys:String>
+    <sys:String x:Key="Str_LanguageLabel">EN</sys:String>
+    <sys:String x:Key="Str_LanguageTooltip">Switch language Tiếng Việt / English</sys:String>
+
+    <sys:String x:Key="Str_Details">Goal Details</sys:String>
+    <sys:String x:Key="Str_Title">Title</sys:String>
+    <sys:String x:Key="Str_IsMissableCheck">Mark as Missable</sys:String>
+    <sys:String x:Key="Str_CounterTarget">Counter target (0 = disabled)</sys:String>
+    <sys:String x:Key="Str_CounterCurrent">Current count</sys:String>
+    <sys:String x:Key="Str_TagsLabel">Tags (comma separated)</sys:String>
+    <sys:String x:Key="Str_TagsHint">e.g. boss, quest, collectible</sys:String>
+    <sys:String x:Key="Str_Note">Notes</sys:String>
+    <sys:String x:Key="Str_WikiUrl">Wiki / Guide URL (http/https)</sys:String>
+    <sys:String x:Key="Str_OpenLink">Open link</sys:String>
+    <sys:String x:Key="Str_InvalidUrlTitle">Invalid URL</sys:String>
+    <sys:String x:Key="Str_InvalidUrlMessage">Only web links starting with http:// or https:// are allowed.</sys:String>
+    <sys:String x:Key="Str_SubTasks">Sub-tasks</sys:String>
+    <sys:String x:Key="Str_AddSubTaskPlaceholder">Add sub-task + Enter...</sys:String>
+    <sys:String x:Key="Str_Delete">Delete</sys:String>
+    <sys:String x:Key="Str_Rename">Rename</sys:String>
+    <sys:String x:Key="Str_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Str_Save">Save</sys:String>
+    <sys:String x:Key="Str_Add">Add</sys:String>
+    <sys:String x:Key="Str_Close">Close</sys:String>
+    <sys:String x:Key="Str_Edit">Edit</sys:String>
+    <sys:String x:Key="Str_OK">OK</sys:String>
+
+    <sys:String x:Key="Str_WelcomeTitle">Welcome to Game Checklist</sys:String>
+    <sys:String x:Key="Str_WelcomeSubtitle">Track 100% completion, bosses, quests, and collectibles — ultra-lightweight and portable right beside the app.</sys:String>
+    <sys:String x:Key="Str_CreateFirstGame">+ Create First Game</sys:String>
+    <sys:String x:Key="Str_LoadSample">+ Load Sample Checklist</sys:String>
+    <sys:String x:Key="Str_EmptyCategoryHint">No goals match the current filter, or this group is empty.</sys:String>
+    <sys:String x:Key="Str_SelectCategoryHint">Select or create a group in the left sidebar to get started.</sys:String>
+
+    <sys:String x:Key="Str_NewGameTitle">New Game</sys:String>
+    <sys:String x:Key="Str_NewGamePrompt">Enter game name (e.g. Elden Ring, Stardew Valley):</sys:String>
+    <sys:String x:Key="Str_RenameGameTitle">Rename Game</sys:String>
+    <sys:String x:Key="Str_RenameGamePrompt">Enter a new name for this game:</sys:String>
+    <sys:String x:Key="Str_NewCategoryTitle">New Group / Area</sys:String>
+    <sys:String x:Key="Str_NewCategoryPrompt">Enter group name (e.g. Limgrave, Bosses, Chapter 1):</sys:String>
+    <sys:String x:Key="Str_RenameCategoryTitle">Rename Group</sys:String>
+    <sys:String x:Key="Str_RenameCategoryPrompt">Enter a new name for this group:</sys:String>
+    <sys:String x:Key="Str_DefaultCategoryName">General</sys:String>
+
+    <sys:String x:Key="Str_ConfirmDeleteTitle">Confirm Delete</sys:String>
+    <sys:String x:Key="Str_ConfirmDeleteGameFmt">Are you sure you want to delete "{0}" and all of its groups and goals?</sys:String>
+    <sys:String x:Key="Str_ConfirmDeleteCategoryFmt">Are you sure you want to delete group "{0}" ({1} goals)?</sys:String>
+    <sys:String x:Key="Str_ConfirmDeleteItemFmt">Are you sure you want to delete "{0}"?</sys:String>
+
+    <sys:String x:Key="Str_BulkTitle">Bulk Paste Checklist</sys:String>
+    <sys:String x:Key="Str_BulkHint">Supports Markdown (# Group, - [ ], - [x]), indented sub-tasks, counters [0/10], #missable, #tag, notes after |, and https://... links.</sys:String>
+    <sys:String x:Key="Str_BulkExample">Example:&#x0a;## Limgrave&#x0a;- [ ] Golden Seed [0/5] #upgrade | Below glowing saplings&#x0a;- [ ] Blaidd Questline #missable&#x0a;  - [x] Talk to Kalé&#x0a;  - [ ] Finger Snap at Mistwood Ruins</sys:String>
+    <sys:String x:Key="Str_BulkModeAuto">Auto-create groups from headings (# / ##) when present</sys:String>
+    <sys:String x:Key="Str_BulkModeCurrentFmt">Add all into current group: {0}</sys:String>
+    <sys:String x:Key="Str_BulkPreviewFmt">Will add: {0} groups • {1} goals • {2} sub-tasks</sys:String>
+    <sys:String x:Key="Str_BulkPreviewEmpty">Paste a checklist into the box above.</sys:String>
+    <sys:String x:Key="Str_BulkImportButton">Add to Checklist</sys:String>
+
+    <sys:String x:Key="Str_Saved">Saved</sys:String>
+    <sys:String x:Key="Str_Saving">Saving...</sys:String>
+    <sys:String x:Key="Str_SaveFailed">Save error</sys:String>
+    <sys:String x:Key="Str_BackupRecoveredNotice">Primary data file was corrupted and automatically restored from backup (.bak).</sys:String>
+    <sys:String x:Key="Str_FallbackStorageNotice">App folder is read-only; data saved to LocalAppData instead.</sys:String>
+    <sys:String x:Key="Str_SubTasksCountFmt">{0}/{1} steps</sys:String>
+    <sys:String x:Key="Str_NoGameSelected">No game</sys:String>
+    <sys:String x:Key="Str_NoCategorySelected">No group</sys:String>
+</ResourceDictionary>
