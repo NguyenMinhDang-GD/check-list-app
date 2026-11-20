@@ -1,0 +1,24 @@
+# .NET build & IDE artifacts
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+coverage*/
+
+# Portable publish & runtime user data
+publish/
+data/
+**/data/
+*.bak
+*.tmp
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
